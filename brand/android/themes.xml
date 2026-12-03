@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema Material 3 para Views/XML. O app nasce escuro (identidade principal).
+     Para tema claro, crie values/themes.xml com Theme.Material3.Light.NoActionBar e as cores "claro". -->
+<resources>
+    <style name="Theme.BolaoDoHexa" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/hexa_ouro</item>
+        <item name="colorOnPrimary">@color/hexa_noite</item>
+        <item name="colorPrimaryContainer">@color/hexa_ouro_escuro</item>
+        <item name="colorOnPrimaryContainer">@color/hexa_ouro_claro</item>
+        <item name="colorSecondary">@color/hexa_verde</item>
+        <item name="colorOnSecondary">@color/hexa_noite</item>
+        <item name="colorError">@color/hexa_vermelho</item>
+        <item name="android:colorBackground">@color/hexa_noite</item>
+        <item name="colorOnBackground">@color/hexa_texto</item>
+        <item name="colorSurface">@color/hexa_superficie</item>
+        <item name="colorOnSurface">@color/hexa_texto</item>
+        <item name="colorSurfaceVariant">@color/hexa_superficie2</item>
+        <item name="colorOnSurfaceVariant">@color/hexa_texto2</item>
+        <item name="colorOutline">@color/hexa_borda</item>
+        <item name="android:statusBarColor">@color/hexa_noite</item>
+        <item name="android:navigationBarColor">@color/hexa_noite</item>
+    </style>
+</resources>

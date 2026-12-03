@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bolão do Hexa — cores da marca. Copiar para app/src/main/res/values/colors.xml -->
+<resources>
+    <color name="hexa_noite">#FF0B0D0C</color>
+    <color name="hexa_superficie">#FF15181A</color>
+    <color name="hexa_superficie2">#FF1E2225</color>
+    <color name="hexa_borda">#FF2A2F33</color>
+
+    <color name="hexa_ouro">#FFD4A537</color>
+    <color name="hexa_ouro_claro">#FFF2CC6B</color>
+    <color name="hexa_ouro_escuro">#FF8A6A1F</color>
+
+    <color name="hexa_verde">#FF1FA35B</color>
+    <color name="hexa_vermelho">#FFE5484D</color>
+
+    <color name="hexa_texto">#FFF4F1E8</color>
+    <color name="hexa_texto2">#FFA7A29A</color>
+    <color name="hexa_mudo">#FF7C7770</color>
+
+    <color name="hexa_prata">#FFBFC5CC</color>
+    <color name="hexa_bronze">#FFB87333</color>
+
+    <color name="hexa_claro_fundo">#FFFAF7EF</color>
+    <color name="ic_launcher_background">#FF0B0D0C</color>
+</resources>
