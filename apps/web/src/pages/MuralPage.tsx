@@ -1,9 +1,9 @@
-import { Trophy } from 'lucide-react';
+import { Calendar, Trophy } from 'lucide-react';
 import { useBolao } from '../data/store';
 import { formatarPontos } from '../lib/format';
 
 export function MuralPage() {
-  const { mural, rankingGeral } = useBolao();
+  const { mural, mvpsMes, rankingGeral } = useBolao();
 
   const ordenadoPorMvp = [...rankingGeral].sort((a, b) => {
     if (b.mvps !== a.mvps) return b.mvps - a.mvps;
@@ -21,7 +21,7 @@ export function MuralPage() {
           </span>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
           {mural.contagemPorJogador.map((item) => (
             <div key={item.jogadorId} className="hexa-card px-3 py-3 text-center">
               <div className="font-bebas tabular-nums text-[38px] leading-none text-ouro-cl">
@@ -48,14 +48,53 @@ export function MuralPage() {
             <div className="text-xs text-ink2 tabular-nums">
               {formatarPontos(titulo.campeaoPontos)} pts · vice: {titulo.viceNome} (
               {formatarPontos(titulo.vicePontos)})
+              {titulo.terceiroNome && typeof titulo.terceiroPontos === 'number'
+                ? ` · 3º: ${titulo.terceiroNome} (${formatarPontos(titulo.terceiroPontos)})`
+                : ''}
             </div>
           </article>
         ))}
       </section>
 
-      <section aria-label="MVPs no ano" className="hexa-card p-4 space-y-3">
+      <section aria-label="MVP do mês 2026" className="hexa-card p-4 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-ink">MVPs no ano</h2>
+          <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <Calendar className="h-4 w-4 text-ouro" aria-hidden="true" />
+            <span>MVP do mês (2026)</span>
+          </h2>
+          <span className="text-xs text-ink2">jan. a dez.</span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {mvpsMes.map((m) => (
+            <div
+              key={m.mes}
+              className="flex items-center justify-between rounded-xl border border-borda bg-bg/40 px-3 py-2 text-xs tabular-nums"
+            >
+              <div>
+                <div className="font-medium text-ink">{m.mesNome}</div>
+                <div
+                  className={
+                    m.status === 'encerrado'
+                      ? 'text-[11px] text-ink2'
+                      : 'text-[11px] text-[var(--verde-txt)]'
+                  }
+                >
+                  {m.status === 'encerrado' ? 'Encerrado' : 'Em andamento'}
+                </div>
+              </div>
+              <div className="text-right">
+                <div className="font-semibold text-ouro-cl">{m.jogadorNome}</div>
+                <div className="text-[11px] text-ink2">{formatarPontos(m.pontos)} pts</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-label="MVPs da rodada no ano" className="hexa-card p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-sm font-semibold text-ink">MVPs da rodada no ano</h2>
           <span className="text-xs text-ink2">Temporada 2026</span>
         </div>
 

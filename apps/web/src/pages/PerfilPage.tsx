@@ -1,5 +1,14 @@
 import { useState } from 'react';
-import { Check, Copy, Database, Moon, RotateCcw, Shield, Sun } from 'lucide-react';
+import {
+  Check,
+  Copy,
+  Database,
+  Moon,
+  RefreshCw,
+  RotateCcw,
+  Shield,
+  Sun,
+} from 'lucide-react';
 import { useBolao } from '../data/store';
 import { formatarPontos } from '../lib/format';
 
@@ -13,14 +22,21 @@ export function PerfilPage() {
     rankingGeral,
     mural,
     jogos,
+    configPontuacao,
+    ligasPreferencias,
+    aliasesTimes,
+    resumoImportacao,
     resumoResenha,
     supabaseAtivo,
     lancarPlacarOficial,
     reabrirJogoDemo,
     restaurarDemo,
+    sincronizarPlacaresApi,
   } = useBolao();
 
   const [copiado, setCopiado] = useState(false);
+  const [sincronizando, setSincronizando] = useState(false);
+  const [msgSync, setMsgSync] = useState<string | null>(null);
   const [placaresAdmin, setPlacaresAdmin] = useState<Record<string, { m: number; v: number }>>(
     () => {
       const inicial: Record<string, { m: number; v: number }> = {};
@@ -38,6 +54,7 @@ export function PerfilPage() {
   const segundo = rankingGeral[1];
   const meusTitulos =
     mural.contagemPorJogador.find((c) => c.jogadorId === jogadorAtual.id)?.titulos ?? 0;
+  const ligasAtivas = ligasPreferencias.filter((l) => l.usar).length;
 
   const handleCopiarResenha = async () => {
     try {
@@ -53,6 +70,16 @@ export function PerfilPage() {
       document.body.removeChild(textarea);
       setCopiado(true);
       window.setTimeout(() => setCopiado(false), 2200);
+    }
+  };
+
+  const handleSyncApi = async () => {
+    setSincronizando(true);
+    try {
+      const res = await sincronizarPlacaresApi();
+      setMsgSync(res.mensagem);
+    } finally {
+      setSincronizando(false);
     }
   };
 
@@ -87,7 +114,7 @@ export function PerfilPage() {
           </div>
         </div>
 
-        <div className="grid grid-cols-3 gap-2.5 text-center tabular-nums">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center tabular-nums">
           <div className="rounded-xl bg-sup2 px-3 py-2.5">
             <div className="font-bebas text-[28px] leading-none text-ink">
               {formatarPontos(minhaLinha?.pontos ?? 0)}
@@ -98,7 +125,13 @@ export function PerfilPage() {
             <div className="font-bebas text-[28px] leading-none text-ouro-cl">
               {minhaLinha?.mvps ?? 0}
             </div>
-            <div className="mt-1 text-[11px] text-ink2">MVPs</div>
+            <div className="mt-1 text-[11px] text-ink2">MVPs rodada</div>
+          </div>
+          <div className="rounded-xl bg-sup2 px-3 py-2.5">
+            <div className="font-bebas text-[28px] leading-none text-ouro-cl">
+              {minhaLinha?.mvpsMes ?? 0}
+            </div>
+            <div className="mt-1 text-[11px] text-ink2">MVPs mês</div>
           </div>
           <div className="rounded-xl bg-sup2 px-3 py-2.5">
             <div className="font-bebas text-[28px] leading-none text-ink">{meusTitulos}</div>
@@ -133,12 +166,71 @@ export function PerfilPage() {
         </div>
       </section>
 
-      <section aria-label="Aparência" className="hexa-card p-4 space-y-3">
-        <div className="flex items-center justify-between">
+      <section aria-label="Integração API-Football" className="hexa-card p-4 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-ink">Aparência</h2>
-            <p className="text-xs text-ink2">O tema escuro Noite é o padrão do Bolão do Hexa.</p>
+            <h2 className="text-sm font-semibold text-ink">Integração API-Football</h2>
+            <p className="text-xs text-ink2">
+              Configurações e mapeamentos importados das abas{' '}
+              <code className="text-ouro-cl">Preferências</code>,{' '}
+              <code className="text-ouro-cl">De-Para</code> e{' '}
+              <code className="text-ouro-cl">Config</code>.
+            </p>
           </div>
+
+          <button
+            id="sync-api-football-btn"
+            type="button"
+            disabled={sincronizando}
+            onClick={handleSyncApi}
+            className="hexa-btn-primary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs cursor-pointer"
+          >
+            <RefreshCw
+              className={`h-3.5 w-3.5 ${sincronizando ? 'animate-spin' : ''}`}
+              aria-hidden="true"
+            />
+            <span>{sincronizando ? 'Buscando...' : 'Buscar placares agora (API-Football)'}</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs tabular-nums">
+          <div className="rounded-xl bg-sup2 px-3 py-2.5">
+            <div className="font-semibold text-ink">
+              {ligasAtivas} ativas / {ligasPreferencias.length} ligas
+            </div>
+            <div className="text-[11px] text-ink2">Preferências mapeadas</div>
+          </div>
+          <div className="rounded-xl bg-sup2 px-3 py-2.5">
+            <div className="font-semibold text-ink">{aliasesTimes.length} aliases</div>
+            <div className="text-[11px] text-ink2">De-Para grupo → API</div>
+          </div>
+          <div className="rounded-xl bg-sup2 px-3 py-2.5">
+            <div className="font-semibold text-ink">
+              {formatarPontos(resumoImportacao.totalJogos)} jogos ·{' '}
+              {formatarPontos(resumoImportacao.totalPalpites)} palpites
+            </div>
+            <div className="text-[11px] text-ink2">
+              Histórico 2026 validado ({resumoImportacao.divergencias} erros)
+            </div>
+          </div>
+        </div>
+
+        <p className="text-xs text-ink2">
+          Busca automática {configPontuacao.minutosAposInicioParaBuscarPlacar} min após o início ·
+          Placar com prorrogação · {configPontuacao.fusoHorario}.
+        </p>
+
+        {msgSync && (
+          <p className="rounded-xl border border-borda bg-bg/60 px-3 py-2 text-xs text-ouro-cl">
+            {msgSync}
+          </p>
+        )}
+      </section>
+
+      <section aria-label="Aparência" className="hexa-card p-4 space-y-3">
+        <div>
+          <h2 className="text-sm font-semibold text-ink">Aparência</h2>
+          <p className="text-xs text-ink2">O tema escuro Noite é o padrão do Bolão do Hexa.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2">
@@ -207,10 +299,10 @@ export function PerfilPage() {
       <section aria-label="Admin prévia" className="hexa-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 className="text-sm font-semibold text-ink">Admin (prévia da rodada)</h2>
+            <h2 className="text-sm font-semibold text-ink">Admin (jogos recentes da rodada)</h2>
             <p className="text-xs text-ink2">
-              Lance um placar oficial para recalcular os pontos e o MVP na hora. Em produção, apenas{' '}
-              {jogadores.find((j) => j.papel === 'admin')?.nome ?? 'admin'} edita resultados.
+              Lance ou ajuste um placar oficial para recalcular os pontos na hora. Em produção,
+              apenas {jogadores.find((j) => j.papel === 'admin')?.nome ?? 'admin'} edita resultados.
             </p>
           </div>
 
@@ -237,12 +329,13 @@ export function PerfilPage() {
                 key={jogo.id}
                 className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
               >
-                <div className="min-w-[140px]">
+                <div className="min-w-[160px]">
                   <div className="font-semibold text-ink">
-                    {jogo.mandanteSigla} × {jogo.visitanteSigla}
+                    {jogo.mandante} × {jogo.visitante}
                   </div>
                   <div className="text-[11px] text-ink2">
                     {jogo.status === 'encerrado' ? 'Encerrado' : 'Aberto'}
+                    {jogo.apiFixtureId ? ` · API #${jogo.apiFixtureId}` : ''}
                   </div>
                 </div>
 

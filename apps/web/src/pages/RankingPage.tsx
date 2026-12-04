@@ -1,9 +1,10 @@
 import { useState } from 'react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { LIMITE_DESTAQUE_MENSAL, MESES_ABREV } from '@bolao/domain';
 import { useBolao } from '../data/store';
 import { formatarPontos } from '../lib/format';
 
-type VisaoRanking = 'geral' | 'mensal';
+type VisaoRanking = 'geral' | 'mensal' | 'campeonatos';
 
 function corPosicao(posicao: number): string {
   if (posicao === 1) return 'var(--ouro)';
@@ -20,8 +21,15 @@ function classeLinhaPlanilha(posicao: number): string {
 }
 
 export function RankingPage() {
-  const { rankingGeral, pontosMensais, jogadorAtual } = useBolao();
+  const {
+    rankingGeral,
+    pontosMensais,
+    classificacoesCampeonatos,
+    jogadores,
+    jogadorAtual,
+  } = useBolao();
   const [visao, setVisao] = useState<VisaoRanking>('geral');
+  const [campAberto, setCampAberto] = useState<Record<string, boolean>>({});
 
   const lider = rankingGeral[0];
   const segundo = rankingGeral[1];
@@ -39,6 +47,8 @@ export function RankingPage() {
       (posicoesPorJogador.get(a.jogadorId) ?? 99) -
       (posicoesPorJogador.get(b.jogadorId) ?? 99),
   );
+
+  const campeonatosAtivos = classificacoesCampeonatos.filter((c) => c.status === 'ativo');
 
   return (
     <div className="space-y-5">
@@ -59,7 +69,7 @@ export function RankingPage() {
                 {formatarPontos(lider.pontos)}
               </div>
               <div className="text-xs text-ink2 tabular-nums">
-                {lider.mvps} MVPs no ano
+                {lider.mvps} MVPs rodada · {lider.mvpsMes ?? 0} MVPs mês
               </div>
             </div>
           </div>
@@ -73,7 +83,7 @@ export function RankingPage() {
         <div
           role="tablist"
           aria-label="Visualização da classificação"
-          className="inline-flex rounded-xl border border-borda bg-sup p-1"
+          className="inline-flex flex-wrap rounded-xl border border-borda bg-sup p-1"
         >
           <button
             id="tab-ranking-geral"
@@ -103,19 +113,35 @@ export function RankingPage() {
           >
             Pontos por mês
           </button>
+          <button
+            id="tab-ranking-campeonatos"
+            role="tab"
+            type="button"
+            aria-selected={visao === 'campeonatos'}
+            onClick={() => setVisao('campeonatos')}
+            className={`rounded-lg px-3.5 py-1.5 text-sm font-semibold transition-colors cursor-pointer ${
+              visao === 'campeonatos'
+                ? 'bg-sup2 text-ouro'
+                : 'text-ink2 hover:text-ink'
+            }`}
+          >
+            Campeonatos ({campeonatosAtivos.length})
+          </button>
         </div>
 
         <span className="text-xs text-ink2">7 jogadores ativos</span>
       </div>
 
-      {visao === 'geral' ? (
+      {visao === 'geral' && (
         <section aria-label="Classificação geral" className="space-y-2.5">
           {rankingGeral.map((linha) => {
             const ehAtual = linha.jogadorId === jogadorAtual.id;
+            const mvpsMesTxt =
+              (linha.mvpsMes ?? 0) > 0 ? ` · ${linha.mvpsMes} MVPs mês` : '';
             const detalhe =
               linha.posicao === 1
-                ? `Líder · ${linha.mvps} MVPs`
-                : `${formatarPontos(linha.atrasDoLider)} atrás · ${linha.mvps} MVPs`;
+                ? `Líder · ${linha.mvps} MVPs rodada${mvpsMesTxt}`
+                : `${formatarPontos(linha.atrasDoLider)} atrás · ${linha.mvps} MVPs rodada${mvpsMesTxt}`;
 
             return (
               <div
@@ -152,7 +178,9 @@ export function RankingPage() {
             );
           })}
         </section>
-      ) : (
+      )}
+
+      {visao === 'mensal' && (
         <section aria-label="Pontos por mês" className="hexa-card overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-xs sm:text-sm whitespace-nowrap tabular-nums">
@@ -183,11 +211,6 @@ export function RankingPage() {
                         }`}
                       >
                         {linha.nome}
-                        {linha.estimado && (
-                          <span className="ml-1 text-ink2" title="Série mensal estimada até importar a planilha">
-                            *
-                          </span>
-                        )}
                       </td>
                       {linha.meses.map((pts, mIdx) => {
                         const mesForte = pts >= LIMITE_DESTAQUE_MENSAL;
@@ -220,8 +243,89 @@ export function RankingPage() {
               Destaque em verde: meses a partir de{' '}
               <strong className="text-ink">{formatarPontos(LIMITE_DESTAQUE_MENSAL)} pts</strong>.
             </span>
-            <span>* Séries mensais de Yuri, Paulo e Bryan estimadas até importar a planilha.</span>
+            <span>Números exatos de jan. a dez. (planilha 04/12).</span>
           </div>
+        </section>
+      )}
+
+      {visao === 'campeonatos' && (
+        <section aria-label="Campeonatos em andamento" className="space-y-2.5">
+          {campeonatosAtivos.map((camp) => {
+            const aberto = Boolean(campAberto[camp.id]);
+            const classificacaoCamp = [...jogadores]
+              .map((j) => ({
+                jogadorId: j.id,
+                nome: j.nome,
+                pontos: camp.pontosPorJogador[j.id] ?? 0,
+              }))
+              .sort((a, b) => {
+                if (b.pontos !== a.pontos) return b.pontos - a.pontos;
+                return a.nome.localeCompare(b.nome, 'pt-BR');
+              });
+
+            return (
+              <article key={camp.id} className="hexa-card overflow-hidden">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setCampAberto((prev) => ({ ...prev, [camp.id]: !prev[camp.id] }))
+                  }
+                  className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-sup2/40 transition-colors cursor-pointer"
+                >
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-ink">{camp.nome}</span>
+                      <span className="rounded-full bg-[var(--hl-verde)] px-2 py-0.5 text-[11px] font-medium text-[var(--verde-txt)]">
+                        {camp.temporadaLabel}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-xs text-ink2 tabular-nums">
+                      Líder: <strong className="text-ouro-cl">{camp.liderNome}</strong> (
+                      {formatarPontos(camp.pontosLider)}) ·{' '}
+                      {camp.vantagemSegundo === 0
+                        ? 'empatado na ponta'
+                        : `${formatarPontos(camp.vantagemSegundo)} à frente de ${camp.segundoNome}`}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 shrink-0 text-ink2">
+                    <span className="font-bebas tabular-nums text-2xl leading-none text-ouro-cl">
+                      {formatarPontos(camp.pontosLider)}
+                    </span>
+                    {aberto ? (
+                      <ChevronUp className="h-4 w-4" aria-hidden="true" />
+                    ) : (
+                      <ChevronDown className="h-4 w-4" aria-hidden="true" />
+                    )}
+                  </div>
+                </button>
+
+                {aberto && (
+                  <div className="border-t border-borda bg-bg/40 divide-y divide-borda">
+                    {classificacaoCamp.map((row, idx) => (
+                      <div
+                        key={row.jogadorId}
+                        className="flex items-center justify-between px-4 py-2 text-xs tabular-nums"
+                      >
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className="font-bebas text-lg leading-none w-4 text-center"
+                            style={{ color: corPosicao(idx + 1) }}
+                          >
+                            {idx + 1}
+                          </span>
+                          <span className="font-medium text-ink">{row.nome}</span>
+                        </div>
+                        <span className="font-bebas text-lg leading-none text-ink">
+                          {formatarPontos(row.pontos)}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </article>
+            );
+          })}
         </section>
       )}
     </div>

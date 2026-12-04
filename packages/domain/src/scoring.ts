@@ -1,74 +1,114 @@
 import type {
+  AliasTime,
   ConfigPontuacao,
+  FixtureApiFootballMin,
   Jogador,
   LinhaRanking,
   MvpRodada,
   Placar,
+  PlacarExtraidoApi,
   ResultadoJogadorRodada,
   ResultadoPontuacao,
   ResumoMural,
+  TipoAcerto,
   TituloCampeonato,
 } from './types.js';
 
-export const CONFIG_PREVIA_GUIA: ConfigPontuacao = {
+export const CONFIG_OFICIAL_2026: ConfigPontuacao = {
   placarExato: 25,
-  vencedorEGols: 15,
-  vencedor: 10,
+  empateDiferente: 15,
+  vencedorGolsVencedor: 18,
+  vencedorSaldoGols: 15,
+  vencedorGolsPerdedor: 12,
+  soVencedor: 10,
   erro: 0,
-  regrasConfirmadas: false,
-  observacao: 'Prévia do guia da marca — aguardando fórmulas da aba Config da planilha.',
+  placarQueVale: 'com_prorrogacao',
+  minutosAposInicioParaBuscarPlacar: 120,
+  fusoHorario: 'America/Sao_Paulo',
+  regrasConfirmadas: true,
+  observacao: 'Regras oficiais importadas da aba Config da planilha de 2026.',
 };
+
+export interface OpcoesPontuacao {
+  foraDoPrazo?: boolean;
+  pontosManual?: number | null;
+  pesoCampeonato?: number;
+}
+
+function classificarAcerto(
+  pM: number,
+  pV: number,
+  rM: number,
+  rV: number,
+  config: ConfigPontuacao,
+): { tipo: TipoAcerto; pontosBase: number } {
+  if (pM === rM && pV === rV) {
+    return { tipo: 'exato', pontosBase: config.placarExato };
+  }
+
+  if (pM === pV && rM === rV) {
+    return { tipo: 'empate_diferente', pontosBase: config.empateDiferente };
+  }
+
+  if (Math.sign(pM - pV) !== Math.sign(rM - rV)) {
+    return { tipo: 'erro', pontosBase: config.erro };
+  }
+
+  const acertouGolsVencedor = rM > rV ? pM === rM : pV === rV;
+  if (acertouGolsVencedor) {
+    return { tipo: 'vencedor_gols_vencedor', pontosBase: config.vencedorGolsVencedor };
+  }
+
+  if (pM - pV === rM - rV) {
+    return { tipo: 'vencedor_saldo', pontosBase: config.vencedorSaldoGols };
+  }
+
+  const acertouGolsPerdedor = rM > rV ? pV === rV : pM === rM;
+  if (acertouGolsPerdedor) {
+    return { tipo: 'vencedor_gols_perdedor', pontosBase: config.vencedorGolsPerdedor };
+  }
+
+  return { tipo: 'vencedor', pontosBase: config.soVencedor };
+}
 
 export function calcularPontuacaoJogo(
   palpite: Placar,
   placarReal: Placar,
-  config: ConfigPontuacao = CONFIG_PREVIA_GUIA,
-  pesoCampeonato = 1,
+  config: ConfigPontuacao = CONFIG_OFICIAL_2026,
+  opts: OpcoesPontuacao = {},
 ): ResultadoPontuacao {
-  const pM = palpite.golsMandante;
-  const pV = palpite.golsVisitante;
-  const rM = placarReal.golsMandante;
-  const rV = placarReal.golsVisitante;
+  const peso = opts.pesoCampeonato ?? 1;
+  const calc = classificarAcerto(
+    palpite.golsMandante,
+    palpite.golsVisitante,
+    placarReal.golsMandante,
+    placarReal.golsVisitante,
+    config,
+  );
 
-  if (pM === rM && pV === rV) {
+  if (typeof opts.pontosManual === 'number') {
     return {
-      tipo: 'exato',
-      pontosBase: config.placarExato,
-      pontos: Math.round(config.placarExato * pesoCampeonato),
-      pesoAplicado: pesoCampeonato,
+      tipo: opts.foraDoPrazo ? 'erro' : calc.tipo,
+      pontosBase: opts.pontosManual,
+      pontos: opts.pontosManual,
+      pesoAplicado: peso,
     };
   }
 
-  const resultadoPalpite = Math.sign(pM - pV);
-  const resultadoReal = Math.sign(rM - rV);
-
-  if (resultadoPalpite === resultadoReal) {
-    // TODO(planilha-config): ajustar critério exato de 15+ e 10+ após receber aba Config
-    const acertouGolsDeUmTime = pM === rM || pV === rV;
-    const acertouSaldoEmVitoria = resultadoReal !== 0 && pM - pV === rM - rV;
-
-    if (acertouGolsDeUmTime || acertouSaldoEmVitoria) {
-      return {
-        tipo: 'vencedor_gols',
-        pontosBase: config.vencedorEGols,
-        pontos: Math.round(config.vencedorEGols * pesoCampeonato),
-        pesoAplicado: pesoCampeonato,
-      };
-    }
-
+  if (opts.foraDoPrazo) {
     return {
-      tipo: 'vencedor',
-      pontosBase: config.vencedor,
-      pontos: Math.round(config.vencedor * pesoCampeonato),
-      pesoAplicado: pesoCampeonato,
+      tipo: 'erro',
+      pontosBase: config.erro,
+      pontos: 0,
+      pesoAplicado: peso,
     };
   }
 
   return {
-    tipo: 'erro',
-    pontosBase: config.erro,
-    pontos: Math.round(config.erro * pesoCampeonato),
-    pesoAplicado: pesoCampeonato,
+    tipo: calc.tipo,
+    pontosBase: calc.pontosBase,
+    pontos: Math.round(calc.pontosBase * peso),
+    pesoAplicado: peso,
   };
 }
 
@@ -77,6 +117,7 @@ export function calcularRankingGeral(
   totaisPorJogador: Record<string, number>,
   mvpsPorJogador: Record<string, number>,
   exatosPorJogador: Record<string, number> = {},
+  mvpsMesPorJogador: Record<string, number> = {},
 ): LinhaRanking[] {
   const ordenados = [...jogadores]
     .filter((j) => j.ativo)
@@ -85,6 +126,7 @@ export function calcularRankingGeral(
       nome: j.nome,
       pontos: totaisPorJogador[j.id] ?? 0,
       mvps: mvpsPorJogador[j.id] ?? 0,
+      mvpsMes: mvpsMesPorJogador[j.id] ?? 0,
       exatos: exatosPorJogador[j.id] ?? 0,
     }))
     .sort((a, b) => {
@@ -103,6 +145,7 @@ export function calcularRankingGeral(
     pontos: item.pontos,
     atrasDoLider: Math.max(0, pontosLider - item.pontos),
     mvps: item.mvps,
+    mvpsMes: item.mvpsMes,
     exatos: item.exatos,
   }));
 }
@@ -179,6 +222,81 @@ export function calcularMuralCampeoes(titulos: TituloCampeonato[]): ResumoMural 
     contagemPorJogador,
     titulos: [...titulos],
   };
+}
+
+export function calcularFimSemanaRodada(dataIso: string): string {
+  let ymd = dataIso.slice(0, 10);
+  if (dataIso.includes('T') && dataIso.endsWith('Z')) {
+    ymd = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Sao_Paulo',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(new Date(dataIso));
+  }
+
+  const [y, m, d] = ymd.split('-').map((n) => Number.parseInt(n, 10));
+  const dataUtc = new Date(Date.UTC(y, m - 1, d));
+  const diasAteSabado = 6 - dataUtc.getUTCDay();
+  dataUtc.setUTCDate(dataUtc.getUTCDate() + diasAteSabado);
+  return dataUtc.toISOString().slice(0, 10);
+}
+
+const STATUS_API_ENCERRADOS = new Set(['FT', 'AET', 'PEN']);
+
+export function extrairPlacarApiFootball(fixture: FixtureApiFootballMin): PlacarExtraidoApi {
+  const encerrado = STATUS_API_ENCERRADOS.has(fixture.statusShort);
+  if (!encerrado) {
+    return {
+      fixtureId: fixture.fixtureId,
+      encerrado: false,
+      statusShort: fixture.statusShort,
+      placar: null,
+    };
+  }
+
+  // Na API-Football, goals.home/away em FT/AET/PEN inclui prorrogação e ignora disputa de pênaltis.
+  const home =
+    fixture.goals.home ??
+    fixture.score?.extratime?.home ??
+    fixture.score?.fulltime?.home ??
+    null;
+  const away =
+    fixture.goals.away ??
+    fixture.score?.extratime?.away ??
+    fixture.score?.fulltime?.away ??
+    null;
+
+  if (home === null || away === null) {
+    return {
+      fixtureId: fixture.fixtureId,
+      encerrado: false,
+      statusShort: fixture.statusShort,
+      placar: null,
+    };
+  }
+
+  return {
+    fixtureId: fixture.fixtureId,
+    encerrado: true,
+    statusShort: fixture.statusShort,
+    placar: { golsMandante: home, golsVisitante: away },
+  };
+}
+
+function normalizarNomeTime(valor: string): string {
+  return valor
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+
+export function resolverNomeTime(nomeGrupo: string, aliases: AliasTime[]): string {
+  const alvo = normalizarNomeTime(nomeGrupo);
+  const encontrado = aliases.find((a) => normalizarNomeTime(a.nomeGrupo) === alvo);
+  return encontrado ? encontrado.nomeApi : nomeGrupo.trim();
 }
 
 export interface ParamsResumoResenha {

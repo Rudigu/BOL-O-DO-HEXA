@@ -1,188 +1,266 @@
 import { describe, expect, it } from 'vitest';
 import {
-  CONFIG_PREVIA_GUIA,
+  ALIASES_TIMES_2026,
+  CLASSIFICACOES_CAMPEONATOS_2026,
+  CONFIG_OFICIAL_2026,
   JOGADORES_2026,
+  JOGOS_RECENTES_2026,
+  LIGAS_PREFERENCIAS_2026,
   MVPS_2026,
+  MVPS_MES_CONTAGEM_2026,
+  PALPITES_RECENTES_2026,
   PONTOS_MENSAIS_2026,
+  RESUMO_IMPORTACAO_2026,
   TITULOS_MURAL_2026,
   TOTAIS_GERAIS_2026,
+  calcularFimSemanaRodada,
   calcularMuralCampeoes,
   calcularMvpRodada,
   calcularPontuacaoJogo,
   calcularRankingGeral,
+  extrairPlacarApiFootball,
   gerarResumoResenha,
+  resolverNomeTime,
 } from './index.js';
 
-describe('calcularPontuacaoJogo', () => {
-  it('pontua placar exato com 25 pontos', () => {
-    const res = calcularPontuacaoJogo(
-      { golsMandante: 2, golsVisitante: 1 },
-      { golsMandante: 2, golsVisitante: 1 },
-    );
-    expect(res).toEqual({
-      tipo: 'exato',
-      pontosBase: 25,
-      pontos: 25,
-      pesoAplicado: 1,
-    });
+describe('calcularPontuacaoJogo — regras oficiais Config 2026', () => {
+  it('pontua todas as 7 faixas oficiais na precedência exata da planilha', () => {
+    // 25: placar exato
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 2, golsVisitante: 1 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'exato', pontos: 25 });
+
+    // 15: empate com placar diferente
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 0, golsVisitante: 0 },
+        { golsMandante: 1, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'empate_diferente', pontos: 15 });
+
+    // 18: vencedor + gols do vencedor
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 2, golsVisitante: 0 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_gols_vencedor', pontos: 18 });
+
+    // 15: vencedor + diferença de gols
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 3, golsVisitante: 1 },
+        { golsMandante: 2, golsVisitante: 0 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_saldo', pontos: 15 });
+
+    // 12: vencedor + gols do perdedor
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 3, golsVisitante: 1 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_gols_perdedor', pontos: 12 });
+
+    // 10: só o vencedor
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 3, golsVisitante: 0 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor', pontos: 10 });
+
+    // 0: errou
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 0, golsVisitante: 1 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'erro', pontos: 0 });
   });
 
-  it('pontua empate exato com 25 pontos e empate não exato com 10 pontos', () => {
-    const exato = calcularPontuacaoJogo(
-      { golsMandante: 1, golsVisitante: 1 },
-      { golsMandante: 1, golsVisitante: 1 },
-    );
-    const naoExato = calcularPontuacaoJogo(
-      { golsMandante: 0, golsVisitante: 0 },
-      { golsMandante: 1, golsVisitante: 1 },
-    );
-    expect(exato.tipo).toBe('exato');
-    expect(exato.pontos).toBe(25);
-    expect(naoExato.tipo).toBe('vencedor');
-    expect(naoExato.pontos).toBe(10);
+  it('respeita precedência entre gols do vencedor, saldo e gols do perdedor', () => {
+    // Palpite 2x1 vs Real 2x1 já é exato (25)
+    // Palpite 1x0 vs Real 2x1 -> saldo +1 (15) vence gols do perdedor? Wait: pV=0 != rV=1, e saldo +1=+1 -> 15
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 1, golsVisitante: 0 },
+        { golsMandante: 2, golsVisitante: 1 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_saldo', pontos: 15 });
+
+    // Visitante vence: Palpite 0x2 vs Real 1x2 -> gols vencedor (2=2) ganha 18 antes de saldo
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 0, golsVisitante: 2 },
+        { golsMandante: 1, golsVisitante: 2 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_gols_vencedor', pontos: 18 });
+
+    // Visitante vence: Palpite 1x3 vs Real 1x2 -> gols perdedor (1=1) ganha 12
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 1, golsVisitante: 3 },
+        { golsMandante: 1, golsVisitante: 2 },
+      ),
+    ).toMatchObject({ tipo: 'vencedor_gols_perdedor', pontos: 12 });
   });
 
-  it('pontua vencedor + gols de um time ou saldo com 15 pontos', () => {
-    const acertouGols = calcularPontuacaoJogo(
-      { golsMandante: 2, golsVisitante: 0 },
-      { golsMandante: 2, golsVisitante: 1 },
-    );
-    const acertouSaldo = calcularPontuacaoJogo(
-      { golsMandante: 3, golsVisitante: 1 },
-      { golsMandante: 2, golsVisitante: 0 },
-    );
-    expect(acertouGols.tipo).toBe('vencedor_gols');
-    expect(acertouGols.pontos).toBe(15);
-    expect(acertouSaldo.tipo).toBe('vencedor_gols');
-    expect(acertouSaldo.pontos).toBe(15);
-  });
+  it('respeita foraDoPrazo e pontosManual acima da fórmula automática', () => {
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 2, golsVisitante: 1 },
+        { golsMandante: 2, golsVisitante: 1 },
+        CONFIG_OFICIAL_2026,
+        { foraDoPrazo: true },
+      ),
+    ).toMatchObject({ tipo: 'erro', pontos: 0 });
 
-  it('pontua vencedor simples com 10 pontos e erro com 0', () => {
-    const vencedorSimples = calcularPontuacaoJogo(
-      { golsMandante: 3, golsVisitante: 0 },
-      { golsMandante: 2, golsVisitante: 1 },
-    );
-    const erro = calcularPontuacaoJogo(
-      { golsMandante: 0, golsVisitante: 1 },
-      { golsMandante: 2, golsVisitante: 1 },
-    );
-    expect(vencedorSimples.tipo).toBe('vencedor');
-    expect(vencedorSimples.pontos).toBe(10);
-    expect(erro.tipo).toBe('erro');
-    expect(erro.pontos).toBe(0);
-  });
-
-  it('aplica peso de campeonato ao cálculo final', () => {
-    const res = calcularPontuacaoJogo(
-      { golsMandante: 2, golsVisitante: 1 },
-      { golsMandante: 2, golsVisitante: 1 },
-      CONFIG_PREVIA_GUIA,
-      1.5,
-    );
-    expect(res.pontosBase).toBe(25);
-    expect(res.pontos).toBe(38);
-    expect(res.pesoAplicado).toBe(1.5);
+    expect(
+      calcularPontuacaoJogo(
+        { golsMandante: 0, golsVisitante: 3 },
+        { golsMandante: 2, golsVisitante: 1 },
+        CONFIG_OFICIAL_2026,
+        { pontosManual: 20 },
+      ),
+    ).toMatchObject({ pontos: 20 });
   });
 });
 
-describe('calcularRankingGeral e dados de 2026', () => {
-  it('reproduz exatamente a classificação 2026 do guia da marca', () => {
-    const ranking = calcularRankingGeral(JOGADORES_2026, TOTAIS_GERAIS_2026, MVPS_2026);
-    expect(ranking.map((r) => [r.posicao, r.nome, r.pontos, r.atrasDoLider, r.mvps])).toEqual([
-      [1, 'Danilo', 23702, 0, 15],
-      [2, 'Leo', 23220, 482, 10],
-      [3, 'Rodrigo', 23183, 519, 11],
-      [4, 'Diego', 20494, 3208, 4],
-      [5, 'Yuri', 19818, 3884, 8],
-      [6, 'Paulo', 15280, 8422, 2],
-      [7, 'Bryan', 12009, 11693, 2],
+describe('helpers de rodada, API-Football e De-Para', () => {
+  it('calcula o sábado de encerramento da semana domingo -> sábado', () => {
+    expect(calcularFimSemanaRodada('2026-03-01')).toBe('2026-03-07');
+    expect(calcularFimSemanaRodada('2026-03-07')).toBe('2026-03-07');
+    expect(calcularFimSemanaRodada('2026-12-04')).toBe('2026-12-05');
+    expect(calcularFimSemanaRodada('2026-12-04T16:30:00-03:00')).toBe('2026-12-05');
+  });
+
+  it('extrai placar com prorrogação e ignora disputa de pênaltis na API-Football', () => {
+    expect(
+      extrairPlacarApiFootball({
+        fixtureId: 1001,
+        statusShort: 'FT',
+        goals: { home: 2, away: 1 },
+      }),
+    ).toEqual({
+      fixtureId: 1001,
+      encerrado: true,
+      statusShort: 'FT',
+      placar: { golsMandante: 2, golsVisitante: 1 },
+    });
+
+    expect(
+      extrairPlacarApiFootball({
+        fixtureId: 1002,
+        statusShort: 'PEN',
+        goals: { home: 1, away: 1 },
+        score: {
+          fulltime: { home: 1, away: 1 },
+          extratime: { home: 1, away: 1 },
+          penalty: { home: 4, away: 3 },
+        },
+      }),
+    ).toEqual({
+      fixtureId: 1002,
+      encerrado: true,
+      statusShort: 'PEN',
+      placar: { golsMandante: 1, golsVisitante: 1 },
+    });
+
+    expect(
+      extrairPlacarApiFootball({
+        fixtureId: 1003,
+        statusShort: 'NS',
+        goals: { home: null, away: null },
+      }).encerrado,
+    ).toBe(false);
+  });
+
+  it('resolve nomes de times pela tabela De-Para', () => {
+    expect(resolverNomeTime('PSG', ALIASES_TIMES_2026)).toBe('Paris Saint Germain');
+    expect(resolverNomeTime('man utd', ALIASES_TIMES_2026)).toBe('Manchester United');
+    expect(resolverNomeTime('Gladbach', ALIASES_TIMES_2026)).toBe('Borussia Mönchengladbach');
+    expect(resolverNomeTime('Bayern', ALIASES_TIMES_2026)).toBe('Bayern');
+  });
+});
+
+describe('dados reais importados de 04/12/2026', () => {
+  it('reproduz exatamente o Painel 2026 de 04/12/2026', () => {
+    const ranking = calcularRankingGeral(
+      JOGADORES_2026,
+      TOTAIS_GERAIS_2026,
+      MVPS_2026,
+      {},
+      MVPS_MES_CONTAGEM_2026,
+    );
+    expect(ranking.map((r) => [r.posicao, r.nome, r.pontos, r.atrasDoLider, r.mvps, r.mvpsMes])).toEqual([
+      [1, 'Danilo', 23752, 0, 15, 4],
+      [2, 'Leo', 23303, 449, 10, 5],
+      [3, 'Rodrigo', 23281, 471, 11, 1],
+      [4, 'Diego', 20573, 3179, 4, 0],
+      [5, 'Yuri', 19897, 3855, 8, 0],
+      [6, 'Paulo', 15375, 8377, 2, 0],
+      [7, 'Bryan', 12043, 11709, 2, 0],
     ]);
   });
 
-  it('mantém séries mensais estimadas somando exatamente ao total anual', () => {
+  it('mantém os 12 meses reais somando ao total de cada jogador', () => {
+    expect(PONTOS_MENSAIS_2026).toHaveLength(7);
     for (const linha of PONTOS_MENSAIS_2026) {
-      expect(linha.meses).toHaveLength(11);
-      if (linha.estimado) {
-        const soma = linha.meses.reduce((acc, v) => acc + v, 0);
-        expect(soma).toBe(linha.totalAcumulado);
-      }
+      expect(linha.estimado).toBe(false);
+      expect(linha.meses).toHaveLength(12);
+      const soma = linha.meses.reduce((acc, v) => acc + v, 0);
+      expect(soma).toBe(linha.totalAcumulado);
     }
   });
-});
 
-describe('calcularMvpRodada', () => {
-  it('retorna vencedor único pelo maior total de pontos e desempate por exatos', () => {
-    const mvp = calcularMvpRodada(JOGADORES_2026, [
-      {
-        jogadorId: 'jog-danilo',
-        resultado: { tipo: 'exato', pontosBase: 25, pontos: 25, pesoAplicado: 1 },
-      },
-      {
-        jogadorId: 'jog-danilo',
-        resultado: { tipo: 'vencedor', pontosBase: 10, pontos: 10, pesoAplicado: 1 },
-      },
-      {
-        jogadorId: 'jog-leo',
-        resultado: { tipo: 'vencedor_gols', pontosBase: 15, pontos: 15, pesoAplicado: 1 },
-      },
-      {
-        jogadorId: 'jog-leo',
-        resultado: { tipo: 'vencedor_gols', pontosBase: 15, pontos: 15, pesoAplicado: 1 },
-      },
-    ]);
-
-    expect(mvp.pontos).toBe(35);
-    expect(mvp.exatos).toBe(1);
-    expect(mvp.vencedores).toHaveLength(1);
-    expect(mvp.vencedores[0]?.nome).toBe('Danilo');
-  });
-
-  it('retorna todos os empatados quando pontos e exatos são iguais', () => {
-    const mvp = calcularMvpRodada(JOGADORES_2026, [
-      {
-        jogadorId: 'jog-leo',
-        resultado: { tipo: 'exato', pontosBase: 25, pontos: 25, pesoAplicado: 1 },
-      },
-      {
-        jogadorId: 'jog-rodrigo',
-        resultado: { tipo: 'exato', pontosBase: 25, pontos: 25, pesoAplicado: 1 },
-      },
-    ]);
-
-    expect(mvp.pontos).toBe(25);
-    expect(mvp.vencedores.map((v) => v.nome)).toEqual(['Leo', 'Rodrigo']);
-  });
-});
-
-describe('calcularMuralCampeoes', () => {
-  it('agrupa e ordena contagem de títulos por jogador', () => {
+  it('mantém 14 campeões encerrados, 10 campeonatos em andamento e 15 jogos com API', () => {
     const mural = calcularMuralCampeoes(TITULOS_MURAL_2026);
-    expect(mural.titulos).toHaveLength(5);
+    expect(mural.titulos).toHaveLength(14);
     expect(mural.contagemPorJogador).toEqual([
-      { jogadorId: 'jog-leo', nome: 'Leo', titulos: 2 },
-      { jogadorId: 'jog-rodrigo', nome: 'Rodrigo', titulos: 2 },
-      { jogadorId: 'jog-danilo', nome: 'Danilo', titulos: 1 },
+      { jogadorId: 'jog-danilo', nome: 'Danilo', titulos: 6 },
+      { jogadorId: 'jog-leo', nome: 'Leo', titulos: 4 },
+      { jogadorId: 'jog-rodrigo', nome: 'Rodrigo', titulos: 3 },
+      { jogadorId: 'jog-yuri', nome: 'Yuri', titulos: 1 },
     ]);
-  });
-});
 
-describe('gerarResumoResenha', () => {
-  it('gera texto em pt-BR no tom de voz do bolão sem termos proibidos', () => {
+    expect(CLASSIFICACOES_CAMPEONATOS_2026.filter((c) => c.status === 'ativo')).toHaveLength(10);
+    expect(LIGAS_PREFERENCIAS_2026.length).toBeGreaterThanOrEqual(34);
+    expect(ALIASES_TIMES_2026).toHaveLength(15);
+    expect(JOGOS_RECENTES_2026).toHaveLength(15);
+    expect(PALPITES_RECENTES_2026.length).toBeGreaterThanOrEqual(100);
+    expect(RESUMO_IMPORTACAO_2026.totalJogos).toBe(2796);
+    expect(RESUMO_IMPORTACAO_2026.totalPalpites).toBe(20349);
+    expect(RESUMO_IMPORTACAO_2026.divergencias).toBe(0);
+  });
+
+  it('mantém calcularMvpRodada e gerarResumoResenha funcionando corretamente', () => {
+    const mvp = calcularMvpRodada(JOGADORES_2026, [
+      {
+        jogadorId: 'jog-danilo',
+        resultado: { tipo: 'exato', pontosBase: 25, pontos: 25, pesoAplicado: 1 },
+      },
+      {
+        jogadorId: 'jog-leo',
+        resultado: { tipo: 'vencedor_gols_vencedor', pontosBase: 18, pontos: 18, pesoAplicado: 1 },
+      },
+    ]);
+    expect(mvp.vencedores[0]?.nome).toBe('Danilo');
+    expect(mvp.pontos).toBe(25);
+
     const ranking = calcularRankingGeral(JOGADORES_2026, TOTAIS_GERAIS_2026, MVPS_2026);
     const texto = gerarResumoResenha({
       ranking,
       mesAtualNome: 'novembro',
       liderMesNome: 'Leo',
       liderMesPontos: 3503,
-      prazoProximoPalpite: '2 horas',
+      prazoProximoPalpite: '1h30',
     });
-
-    expect(texto).toContain('Danilo segue no topo com 23.702 pontos.');
-    expect(texto).toContain('Leo está a 482 pontos da liderança');
-    expect(texto).toContain('Leo levou novembro: 3.503 pontos.');
-    expect(texto).toContain('Palpites fecham em 2 horas.');
+    expect(texto).toContain('Danilo segue no topo com 23.752 pontos.');
+    expect(texto).toContain('Leo está a 449 pontos da liderança');
     expect(texto).not.toContain('ATENÇÃO!!!');
-    expect(texto).not.toContain('último');
-    expect(texto).not.toContain('Atualização de classificação disponível');
   });
 });

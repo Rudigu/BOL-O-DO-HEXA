@@ -1,10 +1,16 @@
-import { CONFIG_PREVIA_GUIA } from './scoring.js';
+import data2026 from './data2026.generated.json' with { type: 'json' };
 import type {
+  AliasTime,
   Campeonato,
+  ClassificacaoCampeonato,
+  ConfigPontuacao,
   Jogador,
   Jogo,
+  LigaPreferencia,
   LinhaPontosMensais,
+  MvpMes,
   Palpite,
+  ResumoImportacao,
   Temporada,
   TituloCampeonato,
 } from './types.js';
@@ -23,452 +29,79 @@ export const MESES_ABREV = [
   'set.',
   'out.',
   'nov.',
+  'dez.',
 ] as const;
 
 export const TEMPORADA_2026: Temporada = {
-  id: 'temp-2026',
-  ano: 2026,
-  titulo: 'The Best 2026',
-  ativa: true,
-  atualizadoEm: '2026-12-03',
-  config: CONFIG_PREVIA_GUIA,
+  ...data2026.temporada,
+  config: data2026.temporada.config as ConfigPontuacao,
 };
 
-export const JOGADORES_2026: Jogador[] = [
-  { id: 'jog-danilo', nome: 'Danilo', papel: 'jogador', ativo: true },
-  { id: 'jog-leo', nome: 'Leo', papel: 'jogador', ativo: true },
-  { id: 'jog-rodrigo', nome: 'Rodrigo', papel: 'admin', ativo: true },
-  { id: 'jog-diego', nome: 'Diego', papel: 'jogador', ativo: true },
-  { id: 'jog-yuri', nome: 'Yuri', papel: 'jogador', ativo: true },
-  { id: 'jog-paulo', nome: 'Paulo', papel: 'jogador', ativo: true },
-  { id: 'jog-bryan', nome: 'Bryan', papel: 'jogador', ativo: true },
-];
+export const TODOS_JOGADORES_2026: Jogador[] = data2026.jogadores as Jogador[];
 
-export const TOTAIS_GERAIS_2026: Record<string, number> = {
-  'jog-danilo': 23702,
-  'jog-leo': 23220,
-  'jog-rodrigo': 23183,
-  'jog-diego': 20494,
-  'jog-yuri': 19818,
-  'jog-paulo': 15280,
-  'jog-bryan': 12009,
-};
+export const JOGADORES_2026: Jogador[] = TODOS_JOGADORES_2026.filter((j) => j.ativo);
 
-export const MVPS_2026: Record<string, number> = {
-  'jog-danilo': 15,
-  'jog-leo': 10,
-  'jog-rodrigo': 11,
-  'jog-diego': 4,
-  'jog-yuri': 8,
-  'jog-paulo': 2,
-  'jog-bryan': 2,
-};
+export const TOTAIS_GERAIS_2026: Record<string, number> = data2026.totaisGerais;
 
-export const PONTOS_MENSAIS_2026: LinhaPontosMensais[] = [
-  {
-    jogadorId: 'jog-danilo',
-    nome: 'Danilo',
-    meses: [1504, 1947, 1825, 2545, 2473, 1712, 957, 1708, 2471, 2755, 3454],
-    totalAcumulado: 23702,
-    estimado: false,
-  },
-  {
-    jogadorId: 'jog-leo',
-    nome: 'Leo',
-    meses: [1516, 2025, 1625, 2409, 2303, 1455, 1024, 1785, 2350, 2844, 3503],
-    totalAcumulado: 23220,
-    estimado: false,
-  },
-  {
-    jogadorId: 'jog-rodrigo',
-    nome: 'Rodrigo',
-    meses: [1465, 1970, 1498, 2706, 2346, 1598, 920, 1735, 2306, 2722, 3457],
-    totalAcumulado: 23183,
-    estimado: false,
-  },
-  {
-    jogadorId: 'jog-diego',
-    nome: 'Diego',
-    meses: [1467, 1915, 1276, 2405, 1633, 1455, 970, 1395, 1691, 2802, 3073],
-    totalAcumulado: 20494,
-    estimado: false,
-  },
-  {
-    jogadorId: 'jog-yuri',
-    nome: 'Yuri',
-    meses: [1390, 1780, 1420, 2240, 1810, 1410, 890, 1520, 1980, 2460, 2918],
-    totalAcumulado: 19818,
-    estimado: true,
-  },
-  {
-    jogadorId: 'jog-paulo',
-    nome: 'Paulo',
-    meses: [1080, 1390, 1120, 1710, 1420, 1090, 690, 1180, 1510, 1890, 2200],
-    totalAcumulado: 15280,
-    estimado: true,
-  },
-  {
-    jogadorId: 'jog-bryan',
-    nome: 'Bryan',
-    meses: [840, 1090, 890, 1340, 1110, 850, 560, 920, 1180, 1490, 1739],
-    totalAcumulado: 12009,
-    estimado: true,
-  },
-];
+export const MVPS_2026: Record<string, number> = data2026.mvpsRodada;
 
-export const CAMPEONATOS_2026: Campeonato[] = [
-  {
-    id: 'camp-br-2026',
-    temporadaId: 'temp-2026',
-    nome: 'Brasileirão 2026',
-    slug: 'brasileirao-2026',
-    peso: 1,
-    status: 'encerrado',
-    ordem: 1,
-  },
-  {
-    id: 'camp-est-2026',
-    temporadaId: 'temp-2026',
-    nome: 'Estadual 2026',
-    slug: 'estadual-2026',
-    peso: 1,
-    status: 'encerrado',
-    ordem: 2,
-  },
-  {
-    id: 'camp-ce-2526',
-    temporadaId: 'temp-2026',
-    nome: 'Copa Europa 25/26',
-    slug: 'copa-europa-25-26',
-    peso: 1,
-    status: 'encerrado',
-    ordem: 3,
-  },
-  {
-    id: 'camp-el-2526',
-    temporadaId: 'temp-2026',
-    nome: 'Europa League 25/26',
-    slug: 'europa-league-25-26',
-    peso: 1,
-    status: 'encerrado',
-    ordem: 4,
-  },
-  {
-    id: 'camp-pl-2526',
-    temporadaId: 'temp-2026',
-    nome: 'Premier League 25/26',
-    slug: 'premier-league-25-26',
-    peso: 1,
-    status: 'encerrado',
-    ordem: 5,
-  },
-  {
-    id: 'camp-demo-2026',
-    temporadaId: 'temp-2026',
-    nome: 'Copa do Mundo 2026 (Prévia)',
-    slug: 'copa-2026-previa',
-    peso: 1,
-    status: 'ativo',
-    ordem: 6,
-  },
-];
+export const MVPS_MES_CONTAGEM_2026: Record<string, number> = data2026.mvpsMesContagem;
 
-export const TITULOS_MURAL_2026: TituloCampeonato[] = [
-  {
-    id: 'tit-br-2026',
-    campeonatoNome: 'Brasileirão 2026',
-    temporadaAno: 2026,
-    campeaoJogadorId: 'jog-danilo',
-    campeaoNome: 'Danilo',
-    campeaoPontos: 3132,
-    viceJogadorId: 'jog-leo',
-    viceNome: 'Leo',
-    vicePontos: 2716,
-  },
-  {
-    id: 'tit-est-2026',
-    campeonatoNome: 'Estadual 2026',
-    temporadaAno: 2026,
-    campeaoJogadorId: 'jog-leo',
-    campeaoNome: 'Leo',
-    campeaoPontos: 1326,
-    viceJogadorId: 'jog-danilo',
-    viceNome: 'Danilo',
-    vicePontos: 1296,
-  },
-  {
-    id: 'tit-ce-2526',
-    campeonatoNome: 'Copa Europa 25/26',
-    temporadaAno: 2026,
-    campeaoJogadorId: 'jog-rodrigo',
-    campeaoNome: 'Rodrigo',
-    campeaoPontos: 343,
-    viceJogadorId: 'jog-danilo',
-    viceNome: 'Danilo',
-    vicePontos: 340,
-  },
-  {
-    id: 'tit-el-2526',
-    campeonatoNome: 'Europa League 25/26',
-    temporadaAno: 2026,
-    campeaoJogadorId: 'jog-rodrigo',
-    campeaoNome: 'Rodrigo',
-    campeaoPontos: 488,
-    viceJogadorId: 'jog-danilo',
-    viceNome: 'Danilo',
-    vicePontos: 459,
-  },
-  {
-    id: 'tit-pl-2526',
-    campeonatoNome: 'Premier League 25/26',
-    temporadaAno: 2026,
-    campeaoJogadorId: 'jog-leo',
-    campeaoNome: 'Leo',
-    campeaoPontos: 1731,
-    viceJogadorId: 'jog-rodrigo',
-    viceNome: 'Rodrigo',
-    vicePontos: 1682,
-  },
-];
+export const MVPS_MES_2026: MvpMes[] = data2026.mvpsMes as MvpMes[];
 
-const HORA_MS = 60 * 60 * 1000;
+export const PONTOS_MENSAIS_2026: LinhaPontosMensais[] = data2026.pontosMensais;
+
+export const CLASSIFICACOES_CAMPEONATOS_2026: ClassificacaoCampeonato[] =
+  data2026.campeonatos as ClassificacaoCampeonato[];
+
+export const CAMPEONATOS_2026: Campeonato[] = CLASSIFICACOES_CAMPEONATOS_2026.map((c) => ({
+  id: c.id,
+  temporadaId: TEMPORADA_2026.id,
+  nome: c.nome,
+  slug: c.slug,
+  peso: 1,
+  status: c.status,
+  ordem: c.ordem,
+}));
+
+export const TITULOS_MURAL_2026: TituloCampeonato[] =
+  data2026.titulosMural as TituloCampeonato[];
+
+export const LIGAS_PREFERENCIAS_2026: LigaPreferencia[] =
+  data2026.ligasPreferencias as LigaPreferencia[];
+
+export const ALIASES_TIMES_2026: AliasTime[] = data2026.aliasesTimes as AliasTime[];
+
+export const RESUMO_IMPORTACAO_2026: ResumoImportacao =
+  data2026.resumoImportacao as ResumoImportacao;
+
 const MINUTO_MS = 60 * 1000;
+const OFFSETS_DEMO_ABERTOS_MIN = [90, 130, 145, 145, 160, 175];
 
-export function criarJogosDemo(referenciaMs = Date.now()): Jogo[] {
-  const iso = (offsetMs: number) => new Date(referenciaMs + offsetMs).toISOString();
+export function criarJogosRecentes2026(referenciaMs = Date.now()): Jogo[] {
+  const base = data2026.jogosRecentesApi as Jogo[];
+  let abertoIdx = 0;
 
-  return [
-    {
-      id: 'jogo-demo-1',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'Brasil',
-      mandanteSigla: 'BRA',
-      visitante: 'Marrocos',
-      visitanteSigla: 'MAR',
-      dataHora: iso(2 * HORA_MS + 10 * MINUTO_MS),
-      fechaEm: iso(2 * HORA_MS + 10 * MINUTO_MS),
-      placarReal: null,
-      status: 'agendado',
+  return base.map((jogo) => {
+    if (jogo.status === 'agendado') {
+      const offsetMin =
+        OFFSETS_DEMO_ABERTOS_MIN[abertoIdx] ?? 180 + abertoIdx * 15;
+      abertoIdx += 1;
+      const futuroIso = new Date(referenciaMs + offsetMin * MINUTO_MS).toISOString();
+      return {
+        ...jogo,
+        fechaEm: futuroIso,
+        isDemoRound: true,
+      };
+    }
+    return {
+      ...jogo,
       isDemoRound: true,
-    },
-    {
-      id: 'jogo-demo-2',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'Argentina',
-      mandanteSigla: 'ARG',
-      visitante: 'Argélia',
-      visitanteSigla: 'ALG',
-      dataHora: iso(5 * HORA_MS),
-      fechaEm: iso(5 * HORA_MS),
-      placarReal: null,
-      status: 'agendado',
-      isDemoRound: true,
-    },
-    {
-      id: 'jogo-demo-3',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'Espanha',
-      mandanteSigla: 'ESP',
-      visitante: 'Uruguai',
-      visitanteSigla: 'URU',
-      dataHora: iso(26 * HORA_MS),
-      fechaEm: iso(26 * HORA_MS),
-      placarReal: null,
-      status: 'agendado',
-      isDemoRound: true,
-    },
-    {
-      id: 'jogo-demo-4',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'França',
-      mandanteSigla: 'FRA',
-      visitante: 'Senegal',
-      visitanteSigla: 'SEN',
-      dataHora: iso(28 * HORA_MS),
-      fechaEm: iso(28 * HORA_MS),
-      placarReal: null,
-      status: 'agendado',
-      isDemoRound: true,
-    },
-    {
-      id: 'jogo-demo-5',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'Alemanha',
-      mandanteSigla: 'ALE',
-      visitante: 'Equador',
-      visitanteSigla: 'EQU',
-      dataHora: iso(-20 * HORA_MS),
-      fechaEm: iso(-20 * HORA_MS),
-      placarReal: { golsMandante: 2, golsVisitante: 1 },
-      status: 'encerrado',
-      isDemoRound: true,
-    },
-    {
-      id: 'jogo-demo-6',
-      campeonatoId: 'camp-demo-2026',
-      campeonatoNome: 'Copa do Mundo 2026 (Prévia)',
-      rodadaNumero: 1,
-      rodadaNome: 'Rodada de demonstração',
-      mandante: 'Inglaterra',
-      mandanteSigla: 'ING',
-      visitante: 'Croácia',
-      visitanteSigla: 'CRO',
-      dataHora: iso(-24 * HORA_MS),
-      fechaEm: iso(-24 * HORA_MS),
-      placarReal: { golsMandante: 1, golsVisitante: 1 },
-      status: 'encerrado',
-      isDemoRound: true,
-    },
-  ];
+    };
+  });
 }
 
-export const JOGOS_DEMO: Jogo[] = criarJogosDemo();
+export const JOGOS_RECENTES_2026: Jogo[] = criarJogosRecentes2026();
 
-export const PALPITES_DEMO_INICIAIS: Palpite[] = [
-  // Palpites iniciais em jogos abertos
-  {
-    id: 'palp-rodrigo-1',
-    jogoId: 'jogo-demo-1',
-    jogadorId: 'jog-rodrigo',
-    golsMandante: 2,
-    golsVisitante: 0,
-    atualizadoEm: '2026-12-03T18:00:00.000Z',
-  },
-  {
-    id: 'palp-danilo-1',
-    jogoId: 'jogo-demo-1',
-    jogadorId: 'jog-danilo',
-    golsMandante: 2,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-03T18:05:00.000Z',
-  },
-  // Jogo encerrado 5: Alemanha 2 x 1 Equador
-  {
-    id: 'palp-danilo-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-danilo',
-    golsMandante: 2,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T14:00:00.000Z',
-  },
-  {
-    id: 'palp-leo-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-leo',
-    golsMandante: 2,
-    golsVisitante: 0,
-    atualizadoEm: '2026-12-02T14:10:00.000Z',
-  },
-  {
-    id: 'palp-rodrigo-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-rodrigo',
-    golsMandante: 3,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T14:20:00.000Z',
-  },
-  {
-    id: 'palp-diego-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-diego',
-    golsMandante: 3,
-    golsVisitante: 0,
-    atualizadoEm: '2026-12-02T14:30:00.000Z',
-  },
-  {
-    id: 'palp-yuri-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-yuri',
-    golsMandante: 1,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T14:40:00.000Z',
-  },
-  {
-    id: 'palp-paulo-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-paulo',
-    golsMandante: 1,
-    golsVisitante: 2,
-    atualizadoEm: '2026-12-02T14:50:00.000Z',
-  },
-  {
-    id: 'palp-bryan-5',
-    jogoId: 'jogo-demo-5',
-    jogadorId: 'jog-bryan',
-    golsMandante: 2,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T15:00:00.000Z',
-  },
-  // Jogo encerrado 6: Inglaterra 1 x 1 Croácia
-  {
-    id: 'palp-danilo-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-danilo',
-    golsMandante: 1,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T10:00:00.000Z',
-  },
-  {
-    id: 'palp-leo-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-leo',
-    golsMandante: 0,
-    golsVisitante: 0,
-    atualizadoEm: '2026-12-02T10:10:00.000Z',
-  },
-  {
-    id: 'palp-rodrigo-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-rodrigo',
-    golsMandante: 2,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T10:20:00.000Z',
-  },
-  {
-    id: 'palp-diego-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-diego',
-    golsMandante: 1,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T10:30:00.000Z',
-  },
-  {
-    id: 'palp-yuri-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-yuri',
-    golsMandante: 2,
-    golsVisitante: 2,
-    atualizadoEm: '2026-12-02T10:40:00.000Z',
-  },
-  {
-    id: 'palp-paulo-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-paulo',
-    golsMandante: 1,
-    golsVisitante: 0,
-    atualizadoEm: '2026-12-02T10:50:00.000Z',
-  },
-  {
-    id: 'palp-bryan-6',
-    jogoId: 'jogo-demo-6',
-    jogadorId: 'jog-bryan',
-    golsMandante: 0,
-    golsVisitante: 1,
-    atualizadoEm: '2026-12-02T11:00:00.000Z',
-  },
-];
+export const PALPITES_RECENTES_2026: Palpite[] =
+  data2026.palpitesRecentesApi as Palpite[];

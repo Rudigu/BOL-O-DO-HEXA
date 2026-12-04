@@ -13,14 +13,29 @@ function labelAcerto(tipo: TipoAcerto, pontos: number): { texto: string; classe:
         texto: `Placar exato! +${pontos}`,
         classe: 'bg-[var(--hl-ouro)] text-[var(--hl-ouro-ink)] border border-ouro-esc',
       };
-    case 'vencedor_gols':
+    case 'vencedor_gols_vencedor':
       return {
-        texto: `Vencedor e gols · +${pontos}`,
+        texto: `Vencedor + gols vencedor · +${pontos}`,
+        classe: 'bg-[var(--hl-verde)] text-[var(--verde-txt)] border border-verde/40',
+      };
+    case 'vencedor_saldo':
+      return {
+        texto: `Vencedor + saldo · +${pontos}`,
+        classe: 'bg-[var(--hl-verde)] text-[var(--verde-txt)] border border-verde/40',
+      };
+    case 'empate_diferente':
+      return {
+        texto: `Empate diferente · +${pontos}`,
+        classe: 'bg-[var(--hl-verde)] text-[var(--verde-txt)] border border-verde/40',
+      };
+    case 'vencedor_gols_perdedor':
+      return {
+        texto: `Vencedor + gols perdedor · +${pontos}`,
         classe: 'bg-[var(--hl-verde)] text-[var(--verde-txt)] border border-verde/40',
       };
     case 'vencedor':
       return {
-        texto: `Vencedor · +${pontos}`,
+        texto: `Só o vencedor · +${pontos}`,
         classe: 'bg-[var(--hl-verde)] text-[var(--verde-txt)] border border-verde/40',
       };
     case 'erro':
@@ -69,9 +84,16 @@ function CardJogoAberto({
   return (
     <article className="hexa-card p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="rounded-full bg-sup2 px-2.5 py-1 font-medium text-ink2">
-          {jogo.campeonatoNome}
-        </span>
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="rounded-full bg-sup2 px-2.5 py-1 font-medium text-ink2">
+            {jogo.campeonatoNome}
+          </span>
+          {jogo.apiFixtureId && (
+            <span className="rounded-full border border-borda px-2 py-0.5 text-[11px] text-mudo tabular-nums">
+              API #{jogo.apiFixtureId}
+            </span>
+          )}
+        </div>
         <span className="inline-flex items-center gap-1.5 font-medium text-ouro-cl tabular-nums">
           <Clock className="h-3.5 w-3.5" aria-hidden="true" />
           fecha em {prazo}
@@ -315,9 +337,16 @@ export function PalpitesPage() {
             return (
               <article key={jogo.id} className="hexa-card p-4 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span className="rounded-full bg-sup2 px-2.5 py-1 font-medium text-ink2">
-                    {jogo.campeonatoNome}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span className="rounded-full bg-sup2 px-2.5 py-1 font-medium text-ink2">
+                      {jogo.campeonatoNome}
+                    </span>
+                    {jogo.apiFixtureId && (
+                      <span className="rounded-full border border-borda px-2 py-0.5 text-[11px] text-mudo tabular-nums">
+                        API #{jogo.apiFixtureId}
+                      </span>
+                    )}
+                  </div>
                   {badge ? (
                     <span
                       className={`rounded-full px-2.5 py-0.5 font-semibold tabular-nums ${badge.classe}`}
@@ -418,10 +447,12 @@ export function PalpitesPage() {
       <section aria-label="Regras de pontuação" className="hexa-card p-4 space-y-3">
         <div className="flex items-center justify-between gap-2">
           <h2 className="font-semibold text-sm text-ink">Como pontua</h2>
-          <span className="text-[11px] text-ink2">Prévia do guia</span>
+          <span className="text-[11px] text-[var(--verde-txt)] font-medium">
+            Regra oficial · aba Config
+          </span>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
           <div className="rounded-xl bg-sup2 px-2 py-2.5">
             <div className="font-bebas tabular-nums text-2xl leading-none text-ouro">
               {configPontuacao.placarExato}
@@ -430,15 +461,29 @@ export function PalpitesPage() {
           </div>
           <div className="rounded-xl bg-sup2 px-2 py-2.5">
             <div className="font-bebas tabular-nums text-2xl leading-none text-[var(--verde-txt)]">
-              {configPontuacao.vencedorEGols}+
+              {configPontuacao.vencedorGolsVencedor}
             </div>
-            <div className="mt-1 text-[11px] text-ink2">vencedor e gols</div>
+            <div className="mt-1 text-[11px] text-ink2">vencedor + gols vencedor</div>
           </div>
           <div className="rounded-xl bg-sup2 px-2 py-2.5">
             <div className="font-bebas tabular-nums text-2xl leading-none text-[var(--verde-txt)]">
-              {configPontuacao.vencedor}+
+              {configPontuacao.vencedorSaldoGols}
             </div>
-            <div className="mt-1 text-[11px] text-ink2">vencedor</div>
+            <div className="mt-1 text-[11px] text-ink2">
+              saldo de gols ou empate diferente
+            </div>
+          </div>
+          <div className="rounded-xl bg-sup2 px-2 py-2.5">
+            <div className="font-bebas tabular-nums text-2xl leading-none text-[var(--verde-txt)]">
+              {configPontuacao.vencedorGolsPerdedor}
+            </div>
+            <div className="mt-1 text-[11px] text-ink2">vencedor + gols perdedor</div>
+          </div>
+          <div className="rounded-xl bg-sup2 px-2 py-2.5">
+            <div className="font-bebas tabular-nums text-2xl leading-none text-[var(--verde-txt)]">
+              {configPontuacao.soVencedor}
+            </div>
+            <div className="mt-1 text-[11px] text-ink2">só o vencedor</div>
           </div>
           <div className="rounded-xl bg-sup2 px-2 py-2.5">
             <div className="font-bebas tabular-nums text-2xl leading-none text-[var(--vermelho-txt)]">
@@ -449,19 +494,21 @@ export function PalpitesPage() {
         </div>
 
         <p className="text-xs text-ink2">
-          Os critérios exatos dos bônus (15+ e 10+) serão confirmados assim que importarmos a aba{' '}
-          <code className="text-ouro-cl">Config</code> da planilha de 2026.
+          Placar com prorrogação (sem disputa de pênaltis) · fuso{' '}
+          <code className="text-ouro-cl">{configPontuacao.fusoHorario}</code>.
         </p>
       </section>
 
       <section
-        aria-label="MVP da rodada de demonstração"
+        aria-label="MVP dos jogos recentes"
         className="hexa-card flex items-center justify-between gap-3 px-4 py-3"
       >
         <div className="flex items-center gap-3 min-w-0">
           <Star className="h-5 w-5 shrink-0 text-ouro" aria-hidden="true" />
           <div className="min-w-0">
-            <div className="text-sm font-semibold text-ink">MVP da rodada (prévia)</div>
+            <div className="text-sm font-semibold text-ink">
+              Destaque dos jogos recentes (03–04/12)
+            </div>
             <div className="text-xs text-ink2 truncate tabular-nums">
               {nomesMvp} · {mvpRodadaDemo.exatos}{' '}
               {mvpRodadaDemo.exatos === 1 ? 'placar exato' : 'placares exatos'}

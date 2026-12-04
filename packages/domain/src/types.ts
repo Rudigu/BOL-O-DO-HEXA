@@ -4,7 +4,14 @@ export type StatusCampeonato = 'ativo' | 'encerrado';
 
 export type StatusJogo = 'agendado' | 'ao_vivo' | 'encerrado' | 'adiado';
 
-export type TipoAcerto = 'exato' | 'vencedor_gols' | 'vencedor' | 'erro';
+export type TipoAcerto =
+  | 'exato'
+  | 'empate_diferente'
+  | 'vencedor_gols_vencedor'
+  | 'vencedor_saldo'
+  | 'vencedor_gols_perdedor'
+  | 'vencedor'
+  | 'erro';
 
 export interface Placar {
   golsMandante: number;
@@ -13,9 +20,15 @@ export interface Placar {
 
 export interface ConfigPontuacao {
   placarExato: number;
-  vencedorEGols: number;
-  vencedor: number;
+  empateDiferente: number;
+  vencedorGolsVencedor: number;
+  vencedorSaldoGols: number;
+  vencedorGolsPerdedor: number;
+  soVencedor: number;
   erro: number;
+  placarQueVale: 'com_prorrogacao' | 'tempo_normal';
+  minutosAposInicioParaBuscarPlacar: number;
+  fusoHorario: string;
   regrasConfirmadas: boolean;
   observacao?: string;
 }
@@ -26,6 +39,7 @@ export interface Temporada {
   titulo: string;
   ativa: boolean;
   atualizadoEm: string;
+  atualizadoEmIso?: string;
   config: ConfigPontuacao;
 }
 
@@ -46,6 +60,23 @@ export interface Campeonato {
   ordem: number;
 }
 
+export interface ClassificacaoCampeonato {
+  id: string;
+  nome: string;
+  slug: string;
+  temporadaLabel: string;
+  status: StatusCampeonato;
+  ordem: number;
+  liderNome: string;
+  pontosLider: number;
+  segundoNome: string;
+  segundoPontos: number;
+  terceiroNome: string;
+  terceiroPontos: number;
+  vantagemSegundo: number;
+  pontosPorJogador: Record<string, number>;
+}
+
 export interface Jogo {
   id: string;
   campeonatoId: string;
@@ -60,6 +91,10 @@ export interface Jogo {
   fechaEm: string;
   placarReal: Placar | null;
   status: StatusJogo;
+  apiFixtureId?: number | null;
+  statusApi?: string | null;
+  chavePlanilha?: string;
+  origemManual?: boolean;
   isDemoRound?: boolean;
 }
 
@@ -69,6 +104,9 @@ export interface Palpite {
   jogadorId: string;
   golsMandante: number;
   golsVisitante: number;
+  foraDoPrazo?: boolean;
+  pontosManual?: number | null;
+  obs?: string | null;
   atualizadoEm: string;
 }
 
@@ -86,6 +124,7 @@ export interface LinhaRanking {
   pontos: number;
   atrasDoLider: number;
   mvps: number;
+  mvpsMes?: number;
   exatos: number;
 }
 
@@ -95,6 +134,16 @@ export interface LinhaPontosMensais {
   meses: number[];
   totalAcumulado: number;
   estimado: boolean;
+}
+
+export interface MvpMes {
+  mes: number;
+  mesAbrev: string;
+  mesNome: string;
+  jogadorId: string;
+  jogadorNome: string;
+  pontos: number;
+  status: 'encerrado' | 'em_andamento';
 }
 
 export interface ResultadoJogadorRodada {
@@ -115,6 +164,7 @@ export interface MvpRodada {
 
 export interface TituloCampeonato {
   id: string;
+  campeonatoId?: string;
   campeonatoNome: string;
   temporadaAno: number;
   campeaoJogadorId: string;
@@ -123,6 +173,9 @@ export interface TituloCampeonato {
   viceJogadorId: string;
   viceNome: string;
   vicePontos: number;
+  terceiroJogadorId?: string;
+  terceiroNome?: string;
+  terceiroPontos?: number;
 }
 
 export interface ResumoMural {
@@ -132,4 +185,53 @@ export interface ResumoMural {
     titulos: number;
   }>;
   titulos: TituloCampeonato[];
+}
+
+export interface LigaPreferencia {
+  id: string;
+  usar: boolean;
+  liga: string;
+  pais: string;
+  apiLeagueId: number;
+  campeonatoBolao: string;
+  prioridade: number;
+  maxJogosDia: number;
+  valeAPartirDe: string | null;
+  nomeNaApi: string;
+}
+
+export interface AliasTime {
+  nomeGrupo: string;
+  nomeApi: string;
+  obs?: string | null;
+}
+
+export interface FixtureApiFootballMin {
+  fixtureId: number;
+  statusShort: string;
+  goals: { home: number | null; away: number | null };
+  score?: {
+    fulltime?: { home: number | null; away: number | null };
+    extratime?: { home: number | null; away: number | null };
+    penalty?: { home: number | null; away: number | null };
+  };
+}
+
+export interface PlacarExtraidoApi {
+  fixtureId: number;
+  encerrado: boolean;
+  statusShort: string;
+  placar: Placar | null;
+}
+
+export interface ResumoImportacao {
+  atualizadoEm: string;
+  totalJogos: number;
+  totalPalpites: number;
+  jogosComApi: number;
+  palpitesValidados: number;
+  divergencias: number;
+  totalLigasPreferencias: number;
+  ligasAtivas: number;
+  totalAliasesDePara: number;
 }
