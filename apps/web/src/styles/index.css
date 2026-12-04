@@ -1,0 +1,153 @@
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/brand/BebasNeue-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --sup: #15181a;
+  --sup2: #1e2225;
+  --borda: #2a2f33;
+
+  --ouro: #d4a537;
+  --ouro-cl: #f2cc6b;
+  --ouro-esc: #8a6a1f;
+  --btn-bg: #d4a537;
+  --btn-ink: #0b0d0c;
+
+  --verde: #1fa35b;
+  --verde-txt: #4ade80;
+  --vermelho: #e5484d;
+  --vermelho-txt: #ff8a80;
+
+  --ink: #f4f1e8;
+  --ink2: #a7a29a;
+  --mudo: #7c7770;
+
+  --prata: #bfc5cc;
+  --bronze: #b87333;
+
+  --hl-ouro: #3a2e10;
+  --hl-ouro-ink: #f2cc6b;
+  --hl-prata: #262a2e;
+  --hl-bronze: #33231a;
+  --hl-verde: #12301f;
+  --hl-mes: #1e5c3a;
+  --hl-vermelho: #3a1517;
+}
+
+[data-theme='claro'] {
+  color-scheme: light;
+  --bg: #faf7ef;
+  --sup: #ffffff;
+  --sup2: #f2ede0;
+  --borda: #d9d3c4;
+
+  --ouro: #8a6a1f;
+  --ouro-cl: #8a6a1f;
+  --ouro-esc: #8a6a1f;
+  --btn-bg: #8a6a1f;
+  --btn-ink: #ffffff;
+
+  --verde: #13804a;
+  --verde-txt: #13804a;
+  --vermelho: #c62828;
+  --vermelho-txt: #c62828;
+
+  --ink: #0b0d0c;
+  --ink2: #4e4b45;
+  --mudo: #6f6a62;
+
+  --prata: #616973;
+  --bronze: #99581f;
+
+  --hl-ouro: #f4e6bf;
+  --hl-ouro-ink: #5d440d;
+  --hl-prata: #eceef1;
+  --hl-bronze: #f3e4d8;
+  --hl-verde: #dff3e8;
+  --hl-mes: #cbead6;
+  --hl-vermelho: #fbe4e4;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-sup: var(--sup);
+  --color-sup2: var(--sup2);
+  --color-borda: var(--borda);
+  --color-ouro: var(--ouro);
+  --color-ouro-cl: var(--ouro-cl);
+  --color-ouro-esc: var(--ouro-esc);
+  --color-verde: var(--verde);
+  --color-vermelho: var(--vermelho);
+  --color-ink: var(--ink);
+  --color-ink2: var(--ink2);
+  --color-mudo: var(--mudo);
+  --font-display: 'Bebas Neue', Impact, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100%;
+  }
+
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+.font-bebas {
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hexa-card {
+  background-color: var(--sup);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+}
+
+.hexa-btn-primary {
+  background-color: var(--btn-bg);
+  color: var(--btn-ink);
+  font-weight: 700;
+  border-radius: 12px;
+  transition: transform 120ms ease, filter 120ms ease;
+}
+
+.hexa-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.hexa-btn-primary:active:not(:disabled) {
+  transform: scale(0.99);
+}
+
+.hexa-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
