@@ -7,18 +7,20 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "cap:sync": "pnpm build && cap sync android"
   },
   "dependencies": {
     "@bolao/domain": "workspace:*",
-    "@capacitor/core": "^9.0.0",
+    "@capacitor/android": "^8.6.0",
+    "@capacitor/core": "^8.6.0",
     "@supabase/supabase-js": "^2.120.0",
     "lucide-react": "^1.87.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.0.0",
+    "@capacitor/cli": "^8.6.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",

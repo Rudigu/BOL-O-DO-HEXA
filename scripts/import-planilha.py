@@ -19,6 +19,7 @@ from typing import Any
 NS_MAIN = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'
 NS = {'m': NS_MAIN}
 UUID_NS = uuid.UUID('8f14e45f-ceea-467a-8b9f-7b2f3f0c2026')
+BOLAO_HEXA_ID = '11111111-1111-5111-8111-111111112026'
 
 JOGADORES_ATIVOS = ['Bryan', 'Danilo', 'Diego', 'Leo', 'Paulo', 'Rodrigo', 'Yuri']
 MESES_ABREV = [
@@ -718,8 +719,17 @@ def importar(xlsx_path: Path, app_json_out: Path | None, sql_out: Path | None) -
     if app_json_out:
         app_json_out.parent.mkdir(parents=True, exist_ok=True)
         payload = {
+            'bolao': {
+                'id': 'bolao-do-hexa',
+                'slug': 'bolao-do-hexa',
+                'nome': 'Bolão do Hexa',
+                'codigoConvite': 'HEXA2026',
+                'plano': 'pro',
+                'ativo': True,
+            },
             'temporada': {
                 'id': 'temp-2026',
+                'bolaoId': 'bolao-do-hexa',
                 'ano': 2026,
                 'titulo': 'The Best 2026',
                 'ativa': True,
@@ -786,23 +796,16 @@ def write_sql_seed(
     ligas_preferencias: list[dict[str, Any]],
     aliases_times: list[dict[str, Any]],
 ) -> None:
+    jogador_uuid = {j['nome']: stable_uuid('jogador', j['nome']) for j in todos_jogadores}
+    dono_id = jogador_uuid.get('Rodrigo')
+
     lines: list[str] = [
         '-- Bolão do Hexa 2026 — Carga histórica completa da planilha',
         '-- Gerado por scripts/import-planilha.py',
         'BEGIN;',
         '',
-        'INSERT INTO public.temporadas (id, ano, titulo, ativa, config_pontuacao, atualizado_em)',
-        f"VALUES ({sql_str(temporada_id)}, 2026, 'The Best 2026', TRUE, {sql_str(json.dumps(config_oficial, ensure_ascii=False))}::jsonb, {sql_str(atualizado_em_iso)})",
-        'ON CONFLICT (ano) DO UPDATE SET',
-        '  titulo = EXCLUDED.titulo,',
-        '  config_pontuacao = EXCLUDED.config_pontuacao,',
-        '  atualizado_em = EXCLUDED.atualizado_em;',
-        '',
+        'INSERT INTO public.jogadores (id, nome, papel, ativo) VALUES',
     ]
-
-    # Jogadores (UUID estável por nome)
-    jogador_uuid = {j['nome']: stable_uuid('jogador', j['nome']) for j in todos_jogadores}
-    lines.append('INSERT INTO public.jogadores (id, nome, papel, ativo) VALUES')
     vals = [
         f"  ({sql_str(jogador_uuid[j['nome']])}, {sql_str(j['nome'])}, {sql_str(j['papel'])}, {sql_bool(j['ativo'])})"
         for j in todos_jogadores
@@ -810,6 +813,35 @@ def write_sql_seed(
     lines.append(',\n'.join(vals))
     lines.append('ON CONFLICT (nome) DO UPDATE SET papel = EXCLUDED.papel, ativo = EXCLUDED.ativo;')
     lines.append('')
+
+    lines.extend([
+        'INSERT INTO public.boloes (id, slug, nome, codigo_convite, plano, dono_jogador_id, ativo)',
+        f"VALUES ({sql_str(BOLAO_HEXA_ID)}, 'bolao-do-hexa', 'Bolão do Hexa', 'HEXA2026', 'pro', {sql_str(dono_id)}, TRUE)",
+        'ON CONFLICT (slug) DO UPDATE SET',
+        '  nome = EXCLUDED.nome,',
+        '  plano = EXCLUDED.plano,',
+        '  dono_jogador_id = COALESCE(public.boloes.dono_jogador_id, EXCLUDED.dono_jogador_id),',
+        '  ativo = EXCLUDED.ativo;',
+        '',
+        'INSERT INTO public.bolao_membros (bolao_id, jogador_id, papel, ativo) VALUES',
+    ])
+    membro_vals = [
+        f"  ({sql_str(BOLAO_HEXA_ID)}, {sql_str(jogador_uuid[j['nome']])}, {sql_str(j['papel'])}, {sql_bool(j['ativo'])})"
+        for j in todos_jogadores
+    ]
+    lines.append(',\n'.join(membro_vals))
+    lines.append('ON CONFLICT (bolao_id, jogador_id) DO UPDATE SET papel = EXCLUDED.papel, ativo = EXCLUDED.ativo;')
+    lines.append('')
+
+    lines.extend([
+        'INSERT INTO public.temporadas (id, bolao_id, ano, titulo, ativa, config_pontuacao, atualizado_em)',
+        f"VALUES ({sql_str(temporada_id)}, {sql_str(BOLAO_HEXA_ID)}, 2026, 'The Best 2026', TRUE, {sql_str(json.dumps(config_oficial, ensure_ascii=False))}::jsonb, {sql_str(atualizado_em_iso)})",
+        'ON CONFLICT (bolao_id, ano) DO UPDATE SET',
+        '  titulo = EXCLUDED.titulo,',
+        '  config_pontuacao = EXCLUDED.config_pontuacao,',
+        '  atualizado_em = EXCLUDED.atualizado_em;',
+        '',
+    ])
 
     # Campeonatos (24 oficiais + históricos referenciados por Jogos + ligas de Preferências)
     camp_uuid: dict[str, str] = {}
@@ -938,14 +970,14 @@ def write_sql_seed(
     for i in range(0, len(palpites_list), batch_size):
         chunk = palpites_list[i:i + batch_size]
         lines.append(
-            'INSERT INTO public.palpites (id, jogo_id, jogador_id, gols_mandante, gols_visitante, fora_do_prazo, pontos_manual, obs, pontos, tipo_acerto, atualizado_em) VALUES'
+            'INSERT INTO public.palpites (id, bolao_id, jogo_id, jogador_id, gols_mandante, gols_visitante, fora_do_prazo, pontos_manual, obs, pontos, tipo_acerto, atualizado_em) VALUES'
         )
         p_vals = [
-            f"  ({sql_str(p['id'])}, {sql_str(p['jogoId'])}, {sql_str(jogador_uuid[p['jogadorNome']])}, {sql_int(p['golsMandante'])}, {sql_int(p['golsVisitante'])}, {sql_bool(p['foraDoPrazo'])}, {sql_int(p['pontosManual'])}, {sql_str(p['obs'])}, {sql_int(p['pontos'])}, {sql_str(p['tipoAcerto'])}, {sql_str(p['atualizadoEm'])})"
+            f"  ({sql_str(p['id'])}, {sql_str(BOLAO_HEXA_ID)}, {sql_str(p['jogoId'])}, {sql_str(jogador_uuid[p['jogadorNome']])}, {sql_int(p['golsMandante'])}, {sql_int(p['golsVisitante'])}, {sql_bool(p['foraDoPrazo'])}, {sql_int(p['pontosManual'])}, {sql_str(p['obs'])}, {sql_int(p['pontos'])}, {sql_str(p['tipoAcerto'])}, {sql_str(p['atualizadoEm'])})"
             for p in chunk
         ]
         lines.append(',\n'.join(p_vals))
-        lines.append('ON CONFLICT (jogo_id, jogador_id) DO UPDATE SET gols_mandante = EXCLUDED.gols_mandante, gols_visitante = EXCLUDED.gols_visitante, fora_do_prazo = EXCLUDED.fora_do_prazo, pontos_manual = EXCLUDED.pontos_manual, obs = EXCLUDED.obs, pontos = EXCLUDED.pontos, tipo_acerto = EXCLUDED.tipo_acerto;')
+        lines.append('ON CONFLICT (bolao_id, jogo_id, jogador_id) DO UPDATE SET gols_mandante = EXCLUDED.gols_mandante, gols_visitante = EXCLUDED.gols_visitante, fora_do_prazo = EXCLUDED.fora_do_prazo, pontos_manual = EXCLUDED.pontos_manual, obs = EXCLUDED.obs, pontos = EXCLUDED.pontos, tipo_acerto = EXCLUDED.tipo_acerto;')
         lines.append('')
 
     lines.append('COMMIT;')

@@ -1,5 +1,7 @@
 export type PapelJogador = 'admin' | 'jogador';
 
+export type PlanoBolao = 'free' | 'pro';
+
 export type StatusCampeonato = 'ativo' | 'encerrado';
 
 export type StatusJogo = 'agendado' | 'ao_vivo' | 'encerrado' | 'adiado';
@@ -12,6 +14,15 @@ export type TipoAcerto =
   | 'vencedor_gols_perdedor'
   | 'vencedor'
   | 'erro';
+
+export interface Bolao {
+  id: string;
+  slug: string;
+  nome: string;
+  codigoConvite: string;
+  plano: PlanoBolao;
+  ativo: boolean;
+}
 
 export interface Placar {
   golsMandante: number;
@@ -35,6 +46,7 @@ export interface ConfigPontuacao {
 
 export interface Temporada {
   id: string;
+  bolaoId?: string;
   ano: number;
   titulo: string;
   ativa: boolean;
@@ -46,6 +58,7 @@ export interface Temporada {
 export interface Jogador {
   id: string;
   nome: string;
+  email?: string | null;
   papel: PapelJogador;
   ativo: boolean;
 }
@@ -100,6 +113,7 @@ export interface Jogo {
 
 export interface Palpite {
   id: string;
+  bolaoId?: string;
   jogoId: string;
   jogadorId: string;
   golsMandante: number;

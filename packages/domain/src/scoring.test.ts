@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALIASES_TIMES_2026,
+  BOLAO_HEXA_2026,
   CLASSIFICACOES_CAMPEONATOS_2026,
   CONFIG_OFICIAL_2026,
   JOGADORES_2026,
@@ -227,6 +228,8 @@ describe('dados reais importados de 04/12/2026', () => {
       { jogadorId: 'jog-yuri', nome: 'Yuri', titulos: 1 },
     ]);
 
+    expect(BOLAO_HEXA_2026.slug).toBe('bolao-do-hexa');
+    expect(BOLAO_HEXA_2026.plano).toBe('pro');
     expect(CLASSIFICACOES_CAMPEONATOS_2026.filter((c) => c.status === 'ativo')).toHaveLength(10);
     expect(LIGAS_PREFERENCIAS_2026.length).toBeGreaterThanOrEqual(34);
     expect(ALIASES_TIMES_2026).toHaveLength(15);

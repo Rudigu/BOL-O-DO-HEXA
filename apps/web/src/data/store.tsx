@@ -1,5 +1,6 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -8,6 +9,7 @@ import {
 } from 'react';
 import {
   ALIASES_TIMES_2026,
+  BOLAO_HEXA_2026,
   CAMPEONATOS_2026,
   CLASSIFICACOES_CAMPEONATOS_2026,
   CONFIG_OFICIAL_2026,
@@ -29,6 +31,7 @@ import {
   criarJogosRecentes2026,
   gerarResumoResenha,
   type AliasTime,
+  type Bolao,
   type Campeonato,
   type ClassificacaoCampeonato,
   type ConfigPontuacao,
@@ -48,6 +51,15 @@ import {
 } from '@bolao/domain';
 import { formatarContagemRegressiva } from '../lib/format';
 import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import {
+  atualizarEmailJogadorSupabase,
+  carregarDadosBolaoSupabase,
+  encerrarJogoManualSupabase,
+  reabrirJogoSupabase,
+  salvarPalpiteSupabase,
+  vincularContaAtual,
+  type DadosBolaoSupabase,
+} from './supabaseRepository';
 
 export type TemaApp = 'escuro' | 'claro';
 
@@ -59,6 +71,7 @@ const STORAGE_PALPITES = 'bolao-hexa:palpites:v2';
 interface BolaoContextValue {
   tema: TemaApp;
   setTema: (tema: TemaApp) => void;
+  bolaoAtual: Bolao;
   temporada: Temporada;
   configPontuacao: ConfigPontuacao;
   jogadores: Jogador[];
@@ -80,6 +93,15 @@ interface BolaoContextValue {
   resumoResenha: string;
   agoraMs: number;
   supabaseAtivo: boolean;
+  authCarregando: boolean;
+  autenticado: boolean;
+  contaVinculada: boolean;
+  sessaoEmail: string | null;
+  erroOperacao: string | null;
+  limparErro: () => void;
+  sair: () => Promise<void>;
+  recarregarDados: () => Promise<void>;
+  atualizarEmailJogador: (jogadorId: string, email: string) => Promise<void>;
   salvarPalpite: (jogoId: string, golsMandante: number, golsVisitante: number) => void;
   lancarPlacarOficial: (jogoId: string, golsMandante: number, golsVisitante: number) => void;
   reabrirJogoDemo: (jogoId: string) => void;
@@ -105,12 +127,12 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
     return salvo === 'claro' ? 'claro' : 'escuro';
   });
 
-  const [jogadorAtualId, setJogadorAtualIdState] = useState<string>(() => {
+  const [jogadorAtualIdDemo, setJogadorAtualIdDemoState] = useState<string>(() => {
     const salvo = lerStorage<string>(STORAGE_JOGADOR, 'jog-rodrigo');
     return JOGADORES_2026.some((j) => j.id === salvo) ? salvo : 'jog-rodrigo';
   });
 
-  const [jogos, setJogos] = useState<Jogo[]>(() => {
+  const [jogosDemo, setJogosDemo] = useState<Jogo[]>(() => {
     const salvos = lerStorage<Jogo[] | null>(STORAGE_JOGOS, null);
     if (Array.isArray(salvos) && salvos.length > 0) {
       return salvos;
@@ -118,13 +140,21 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
     return criarJogosRecentes2026();
   });
 
-  const [palpites, setPalpites] = useState<Palpite[]>(() => {
+  const [palpitesDemo, setPalpitesDemo] = useState<Palpite[]>(() => {
     const salvos = lerStorage<Palpite[] | null>(STORAGE_PALPITES, null);
     if (Array.isArray(salvos) && salvos.length > 0) {
       return salvos;
     }
     return PALPITES_RECENTES_2026;
   });
+
+  // Estado Supabase (usado apenas quando isSupabaseConfigured === true)
+  const [authCarregando, setAuthCarregando] = useState<boolean>(isSupabaseConfigured);
+  const [autenticado, setAutenticado] = useState<boolean>(false);
+  const [sessaoEmail, setSessaoEmail] = useState<string | null>(null);
+  const [vinculoJogadorId, setVinculoJogadorId] = useState<string | null>(null);
+  const [dadosRemotos, setDadosRemotos] = useState<DadosBolaoSupabase | null>(null);
+  const [erroOperacao, setErroOperacao] = useState<string | null>(null);
 
   const [agoraMs, setAgoraMs] = useState<number>(() => Date.now());
 
@@ -151,42 +181,113 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
   }, [tema]);
 
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     try {
-      localStorage.setItem(STORAGE_JOGADOR, JSON.stringify(jogadorAtualId));
+      localStorage.setItem(STORAGE_JOGADOR, JSON.stringify(jogadorAtualIdDemo));
     } catch {
       // ignora erro de quota
     }
-  }, [jogadorAtualId]);
+  }, [jogadorAtualIdDemo]);
 
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     try {
-      localStorage.setItem(STORAGE_JOGOS, JSON.stringify(jogos));
+      localStorage.setItem(STORAGE_JOGOS, JSON.stringify(jogosDemo));
     } catch {
       // ignora erro de quota
     }
-  }, [jogos]);
+  }, [jogosDemo]);
 
   useEffect(() => {
+    if (isSupabaseConfigured) return;
     try {
-      localStorage.setItem(STORAGE_PALPITES, JSON.stringify(palpites));
+      localStorage.setItem(STORAGE_PALPITES, JSON.stringify(palpitesDemo));
     } catch {
       // ignora erro de quota
     }
-  }, [palpites]);
+  }, [palpitesDemo]);
 
-  const setTema = (novoTema: TemaApp) => setTemaState(novoTema);
-  const setJogadorAtualId = (id: string) => {
-    if (JOGADORES_2026.some((j) => j.id === id)) {
-      setJogadorAtualIdState(id);
+  const carregarSessaoERemoto = useCallback(async () => {
+    if (!isSupabaseConfigured || !supabase) {
+      setAuthCarregando(false);
+      return;
     }
-  };
 
-  const jogadorAtual = useMemo(
-    () => JOGADORES_2026.find((j) => j.id === jogadorAtualId) ?? JOGADORES_2026[0],
-    [jogadorAtualId],
-  );
+    setAuthCarregando(true);
+    try {
+      const { data: sessData } = await supabase.auth.getSession();
+      const session = sessData.session;
+      if (!session?.user) {
+        setAutenticado(false);
+        setSessaoEmail(null);
+        setVinculoJogadorId(null);
+        setDadosRemotos(null);
+        return;
+      }
 
-  const rankingGeral = useMemo(
+      setAutenticado(true);
+      setSessaoEmail(session.user.email ?? null);
+
+      const vinculo = await vincularContaAtual();
+      if (!vinculo) {
+        setVinculoJogadorId(null);
+        setDadosRemotos(null);
+        return;
+      }
+
+      setVinculoJogadorId(vinculo.jogadorId);
+      const dados = await carregarDadosBolaoSupabase(vinculo.bolaoId);
+      setDadosRemotos(dados);
+      setErroOperacao(null);
+    } catch (err) {
+      setErroOperacao(err instanceof Error ? err.message : 'Erro ao conectar com o Supabase.');
+    } finally {
+      setAuthCarregando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    void carregarSessaoERemoto();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session?.user) {
+        setAutenticado(false);
+        setSessaoEmail(null);
+        setVinculoJogadorId(null);
+        setDadosRemotos(null);
+        setAuthCarregando(false);
+      } else {
+        void carregarSessaoERemoto();
+      }
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, [carregarSessaoERemoto]);
+
+  const bolaoAtual = dadosRemotos?.bolao ?? BOLAO_HEXA_2026;
+  const temporada = dadosRemotos?.temporada ?? TEMPORADA_2026;
+  const configPontuacao = temporada.config ?? CONFIG_OFICIAL_2026;
+  const jogadores = dadosRemotos?.jogadores ?? JOGADORES_2026;
+  const campeonatos = dadosRemotos?.campeonatos ?? CAMPEONATOS_2026;
+  const classificacoesCampeonatos =
+    dadosRemotos?.classificacoesCampeonatos ?? CLASSIFICACOES_CAMPEONATOS_2026;
+  const mvpsMes = dadosRemotos?.mvpsMes ?? MVPS_MES_2026;
+  const ligasPreferencias = dadosRemotos?.ligasPreferencias ?? LIGAS_PREFERENCIAS_2026;
+  const aliasesTimes = dadosRemotos?.aliasesTimes ?? ALIASES_TIMES_2026;
+  const resumoImportacao = dadosRemotos?.resumoImportacao ?? RESUMO_IMPORTACAO_2026;
+  const jogos = dadosRemotos?.jogos ?? jogosDemo;
+  const palpites = dadosRemotos?.palpites ?? palpitesDemo;
+  const pontosMensais = dadosRemotos?.pontosMensais ?? PONTOS_MENSAIS_2026;
+
+  const jogadorAtual = useMemo(() => {
+    const alvoId = isSupabaseConfigured ? vinculoJogadorId : jogadorAtualIdDemo;
+    return jogadores.find((j) => j.id === alvoId) ?? jogadores[0];
+  }, [jogadores, vinculoJogadorId, jogadorAtualIdDemo]);
+
+  const rankingGeralDemo = useMemo(
     () =>
       calcularRankingGeral(
         JOGADORES_2026,
@@ -198,11 +299,16 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const mural = useMemo(() => calcularMuralCampeoes(TITULOS_MURAL_2026), []);
+  const rankingGeral = dadosRemotos?.rankingGeral ?? rankingGeralDemo;
+
+  const mural = useMemo(
+    () => calcularMuralCampeoes(dadosRemotos?.titulosMural ?? TITULOS_MURAL_2026),
+    [dadosRemotos],
+  );
 
   const resultadosPorJogo = useMemo(() => {
     const mapa: Record<string, Record<string, ResultadoPontuacao>> = {};
-    const campPeso = new Map(CAMPEONATOS_2026.map((c) => [c.id, c.peso]));
+    const campPeso = new Map(campeonatos.map((c) => [c.id, c.peso]));
 
     for (const jogo of jogos) {
       if (jogo.status !== 'encerrado' || !jogo.placarReal) continue;
@@ -214,7 +320,7 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
         porJogador[p.jogadorId] = calcularPontuacaoJogo(
           { golsMandante: p.golsMandante, golsVisitante: p.golsVisitante },
           jogo.placarReal,
-          CONFIG_OFICIAL_2026,
+          configPontuacao,
           {
             foraDoPrazo: p.foraDoPrazo,
             pontosManual: p.pontosManual,
@@ -226,7 +332,7 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
     }
 
     return mapa;
-  }, [jogos, palpites]);
+  }, [jogos, palpites, campeonatos, configPontuacao]);
 
   const mvpRodadaDemo = useMemo(() => {
     const itens: ResultadoJogadorRodada[] = [];
@@ -235,8 +341,8 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
         itens.push({ jogadorId, resultado });
       }
     }
-    return calcularMvpRodada(JOGADORES_2026, itens);
-  }, [resultadosPorJogo]);
+    return calcularMvpRodada(jogadores, itens);
+  }, [resultadosPorJogo, jogadores]);
 
   const proximoFechamento = useMemo(() => {
     const abertos = jogos
@@ -247,9 +353,7 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
   }, [jogos, agoraMs]);
 
   const resumoResenha = useMemo(() => {
-    const ultimoMesEncerrado = [...MVPS_MES_2026]
-      .filter((m) => m.status === 'encerrado')
-      .pop();
+    const ultimoMesEncerrado = [...mvpsMes].filter((m) => m.status === 'encerrado').pop();
 
     return gerarResumoResenha({
       ranking: rankingGeral,
@@ -259,14 +363,39 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
       mvpRodada: mvpRodadaDemo,
       prazoProximoPalpite: proximoFechamento,
     });
-  }, [rankingGeral, mvpRodadaDemo, proximoFechamento]);
+  }, [rankingGeral, mvpsMes, mvpRodadaDemo, proximoFechamento]);
+
+  const setTema = (novoTema: TemaApp) => setTemaState(novoTema);
+
+  const setJogadorAtualId = (id: string) => {
+    if (isSupabaseConfigured) return;
+    if (JOGADORES_2026.some((j) => j.id === id)) {
+      setJogadorAtualIdDemoState(id);
+    }
+  };
 
   const salvarPalpite = (jogoId: string, golsMandante: number, golsVisitante: number) => {
     const gM = Math.max(0, Math.min(99, Math.trunc(golsMandante)));
     const gV = Math.max(0, Math.min(99, Math.trunc(golsVisitante)));
-    const agoraIso = new Date().toISOString();
 
-    setPalpites((prev) => {
+    if (isSupabaseConfigured && dadosRemotos && jogadorAtual) {
+      void (async () => {
+        try {
+          setErroOperacao(null);
+          await salvarPalpiteSupabase(dadosRemotos.bolao.id, jogoId, jogadorAtual.id, gM, gV);
+          const atualizado = await carregarDadosBolaoSupabase(dadosRemotos.bolao.id);
+          setDadosRemotos(atualizado);
+        } catch (err) {
+          setErroOperacao(
+            err instanceof Error ? err.message : 'Não foi possível salvar o palpite.',
+          );
+        }
+      })();
+      return;
+    }
+
+    const agoraIso = new Date().toISOString();
+    setPalpitesDemo((prev) => {
       const idx = prev.findIndex(
         (p) => p.jogoId === jogoId && p.jogadorId === jogadorAtual.id,
       );
@@ -286,6 +415,7 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
         ...prev,
         {
           id: `palp-${jogadorAtual.id}-${jogoId}`,
+          bolaoId: bolaoAtual.id,
           jogoId,
           jogadorId: jogadorAtual.id,
           golsMandante: gM,
@@ -304,7 +434,23 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
     const gM = Math.max(0, Math.min(99, Math.trunc(golsMandante)));
     const gV = Math.max(0, Math.min(99, Math.trunc(golsVisitante)));
 
-    setJogos((prev) =>
+    if (isSupabaseConfigured && dadosRemotos) {
+      void (async () => {
+        try {
+          setErroOperacao(null);
+          await encerrarJogoManualSupabase(jogoId, gM, gV);
+          const atualizado = await carregarDadosBolaoSupabase(dadosRemotos.bolao.id);
+          setDadosRemotos(atualizado);
+        } catch (err) {
+          setErroOperacao(
+            err instanceof Error ? err.message : 'Erro ao atualizar placar oficial.',
+          );
+        }
+      })();
+      return;
+    }
+
+    setJogosDemo((prev) =>
       prev.map((j) =>
         j.id === jogoId
           ? {
@@ -319,8 +465,23 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
   };
 
   const reabrirJogoDemo = (jogoId: string) => {
+    if (isSupabaseConfigured && dadosRemotos) {
+      const jogo = dadosRemotos.jogos.find((j) => j.id === jogoId);
+      void (async () => {
+        try {
+          setErroOperacao(null);
+          await reabrirJogoSupabase(jogoId, jogo?.fechaEm ?? new Date().toISOString());
+          const atualizado = await carregarDadosBolaoSupabase(dadosRemotos.bolao.id);
+          setDadosRemotos(atualizado);
+        } catch (err) {
+          setErroOperacao(err instanceof Error ? err.message : 'Erro ao reabrir jogo.');
+        }
+      })();
+      return;
+    }
+
     const futuro = new Date(Date.now() + 2 * 60 * 60 * 1000).toISOString();
-    setJogos((prev) =>
+    setJogosDemo((prev) =>
       prev.map((j) =>
         j.id === jogoId
           ? {
@@ -336,8 +497,24 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
   };
 
   const restaurarDemo = () => {
-    setJogos(criarJogosRecentes2026());
-    setPalpites(PALPITES_RECENTES_2026);
+    if (isSupabaseConfigured) {
+      void carregarSessaoERemoto();
+      return;
+    }
+    setJogosDemo(criarJogosRecentes2026());
+    setPalpitesDemo(PALPITES_RECENTES_2026);
+  };
+
+  const atualizarEmailJogador = async (jogadorId: string, email: string) => {
+    if (!isSupabaseConfigured || !dadosRemotos) return;
+    await atualizarEmailJogadorSupabase(jogadorId, email);
+    const atualizado = await carregarDadosBolaoSupabase(dadosRemotos.bolao.id);
+    setDadosRemotos(atualizado);
+  };
+
+  const sair = async () => {
+    if (!supabase) return;
+    await supabase.auth.signOut();
   };
 
   const sincronizarPlacaresApi = async (): Promise<{ ok: boolean; mensagem: string }> => {
@@ -360,6 +537,8 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
       };
     }
 
+    await carregarSessaoERemoto();
+
     const res = data as {
       consultados?: number;
       atualizados?: number;
@@ -375,27 +554,37 @@ export function BolaoProvider({ children }: { children: ReactNode }) {
   const value: BolaoContextValue = {
     tema,
     setTema,
-    temporada: TEMPORADA_2026,
-    configPontuacao: CONFIG_OFICIAL_2026,
-    jogadores: JOGADORES_2026,
+    bolaoAtual,
+    temporada,
+    configPontuacao,
+    jogadores,
     jogadorAtual,
     setJogadorAtualId,
-    campeonatos: CAMPEONATOS_2026,
-    classificacoesCampeonatos: CLASSIFICACOES_CAMPEONATOS_2026,
-    mvpsMes: MVPS_MES_2026,
-    ligasPreferencias: LIGAS_PREFERENCIAS_2026,
-    aliasesTimes: ALIASES_TIMES_2026,
-    resumoImportacao: RESUMO_IMPORTACAO_2026,
+    campeonatos,
+    classificacoesCampeonatos,
+    mvpsMes,
+    ligasPreferencias,
+    aliasesTimes,
+    resumoImportacao,
     jogos,
     palpites,
     rankingGeral,
-    pontosMensais: PONTOS_MENSAIS_2026,
+    pontosMensais,
     mural,
     mvpRodadaDemo,
     resultadosPorJogo,
     resumoResenha,
     agoraMs,
     supabaseAtivo: isSupabaseConfigured,
+    authCarregando,
+    autenticado,
+    contaVinculada: Boolean(vinculoJogadorId && dadosRemotos),
+    sessaoEmail,
+    erroOperacao,
+    limparErro: () => setErroOperacao(null),
+    sair,
+    recarregarDados: carregarSessaoERemoto,
+    atualizarEmailJogador,
     salvarPalpite,
     lancarPlacarOficial,
     reabrirJogoDemo,

@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Check,
   Copy,
   Database,
+  LogOut,
+  Mail,
   Moon,
   RefreshCw,
   RotateCcw,
@@ -16,6 +18,7 @@ export function PerfilPage() {
   const {
     tema,
     setTema,
+    bolaoAtual,
     jogadores,
     jogadorAtual,
     setJogadorAtualId,
@@ -28,6 +31,9 @@ export function PerfilPage() {
     resumoImportacao,
     resumoResenha,
     supabaseAtivo,
+    sessaoEmail,
+    sair,
+    atualizarEmailJogador,
     lancarPlacarOficial,
     reabrirJogoDemo,
     restaurarDemo,
@@ -37,6 +43,19 @@ export function PerfilPage() {
   const [copiado, setCopiado] = useState(false);
   const [sincronizando, setSincronizando] = useState(false);
   const [msgSync, setMsgSync] = useState<string | null>(null);
+
+  const [emailsEditados, setEmailsEditados] = useState<Record<string, string>>({});
+  const [emailSalvoId, setEmailSalvoId] = useState<string | null>(null);
+  const [erroEmail, setErroEmail] = useState<string | null>(null);
+
+  useEffect(() => {
+    const mapa: Record<string, string> = {};
+    for (const j of jogadores) {
+      mapa[j.id] = j.email ?? '';
+    }
+    setEmailsEditados(mapa);
+  }, [jogadores]);
+
   const [placaresAdmin, setPlacaresAdmin] = useState<Record<string, { m: number; v: number }>>(
     () => {
       const inicial: Record<string, { m: number; v: number }> = {};
@@ -83,6 +102,17 @@ export function PerfilPage() {
     }
   };
 
+  const handleSalvarEmail = async (jogadorId: string) => {
+    setErroEmail(null);
+    try {
+      await atualizarEmailJogador(jogadorId, emailsEditados[jogadorId] ?? '');
+      setEmailSalvoId(jogadorId);
+      window.setTimeout(() => setEmailSalvoId(null), 2000);
+    } catch (err) {
+      setErroEmail(err instanceof Error ? err.message : 'Erro ao atualizar e-mail.');
+    }
+  };
+
   return (
     <div className="space-y-5">
       <section aria-label="Resumo do jogador" className="hexa-card p-5 space-y-4">
@@ -100,6 +130,7 @@ export function PerfilPage() {
               )}
             </div>
             <p className="mt-1 text-xs text-ink2 tabular-nums">
+              {bolaoAtual.nome} ·{' '}
               {minhaLinha?.posicao === 1 && segundo
                 ? `Líder geral · ${formatarPontos(segundo.atrasDoLider)} pontos de vantagem`
                 : `${minhaLinha?.posicao ?? '–'}º lugar · ${formatarPontos(
@@ -108,9 +139,23 @@ export function PerfilPage() {
             </p>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-borda bg-sup2 px-3 py-1 text-xs text-ink2">
-            <Database className="h-3.5 w-3.5 text-ouro" aria-hidden="true" />
-            <span>{supabaseAtivo ? 'Supabase conectado' : 'Modo demonstração local'}</span>
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-borda bg-sup2 px-3 py-1 text-xs text-ink2">
+              <Database className="h-3.5 w-3.5 text-ouro" aria-hidden="true" />
+              <span>{supabaseAtivo ? 'Supabase conectado' : 'Modo demonstração local'}</span>
+            </div>
+
+            {supabaseAtivo && (
+              <button
+                id="logout-btn"
+                type="button"
+                onClick={() => void sair()}
+                className="inline-flex items-center gap-1.5 rounded-full border border-borda bg-sup2 px-3 py-1 text-xs font-semibold text-ink2 hover:text-ink cursor-pointer"
+              >
+                <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Sair</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -139,32 +184,89 @@ export function PerfilPage() {
           </div>
         </div>
 
-        <div className="space-y-2 border-t border-borda pt-3">
-          <div className="text-xs font-medium text-ink2">
-            Trocar jogador (prévia antes do login)
+        {supabaseAtivo ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-borda pt-3 text-xs text-ink2">
+            <span>
+              Conectado como <strong className="text-ink">{sessaoEmail}</strong>
+            </span>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {jogadores.map((j) => {
-              const ativo = j.id === jogadorAtual.id;
-              return (
-                <button
-                  key={j.id}
-                  id={`switch-player-${j.id}`}
-                  type="button"
-                  onClick={() => setJogadorAtualId(j.id)}
-                  className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
-                    ativo
-                      ? 'bg-[var(--btn-bg)] text-[var(--btn-ink)]'
-                      : 'bg-sup2 text-ink2 hover:text-ink'
-                  }`}
-                >
-                  {j.nome}
-                </button>
-              );
-            })}
+        ) : (
+          <div className="space-y-2 border-t border-borda pt-3">
+            <div className="text-xs font-medium text-ink2">
+              Trocar jogador (prévia antes do login)
+            </div>
+            <div className="flex flex-wrap gap-1.5">
+              {jogadores.map((j) => {
+                const ativo = j.id === jogadorAtual.id;
+                return (
+                  <button
+                    key={j.id}
+                    id={`switch-player-${j.id}`}
+                    type="button"
+                    onClick={() => setJogadorAtualId(j.id)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer ${
+                      ativo
+                        ? 'bg-[var(--btn-bg)] text-[var(--btn-ink)]'
+                        : 'bg-sup2 text-ink2 hover:text-ink'
+                    }`}
+                  >
+                    {j.nome}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
       </section>
+
+      {supabaseAtivo && jogadorAtual.papel === 'admin' && (
+        <section aria-label="Acesso dos amigos" className="hexa-card p-4 space-y-3">
+          <div>
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+              <Mail className="h-4 w-4 text-ouro" aria-hidden="true" />
+              <span>Acesso dos amigos (e-mails para login)</span>
+            </h2>
+            <p className="text-xs text-ink2">
+              Cadastre o e-mail de cada amigo para vincular automaticamente quando ele fizer login.
+            </p>
+          </div>
+
+          {erroEmail && (
+            <p className="rounded-xl border border-vermelho/40 bg-[var(--hl-vermelho)] px-3 py-2 text-xs text-[var(--vermelho-txt)]">
+              {erroEmail}
+            </p>
+          )}
+
+          <div className="divide-y divide-borda rounded-xl border border-borda bg-bg/40">
+            {jogadores.map((j) => (
+              <div
+                key={j.id}
+                className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 text-xs"
+              >
+                <span className="font-semibold text-ink min-w-[70px]">{j.nome}</span>
+                <div className="flex flex-1 items-center gap-2 min-w-[200px]">
+                  <input
+                    type="email"
+                    placeholder={`email de ${j.nome.toLowerCase()}`}
+                    value={emailsEditados[j.id] ?? ''}
+                    onChange={(e) =>
+                      setEmailsEditados((prev) => ({ ...prev, [j.id]: e.target.value }))
+                    }
+                    className="flex-1 rounded-lg border border-borda bg-sup2 px-2.5 py-1.5 text-xs text-ink placeholder:text-mudo focus:border-ouro focus:outline-none"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => void handleSalvarEmail(j.id)}
+                    className="rounded-lg bg-[var(--btn-bg)] px-2.5 py-1.5 font-semibold text-[var(--btn-ink)] cursor-pointer"
+                  >
+                    {emailSalvoId === j.id ? 'Salvo!' : 'Salvar'}
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section aria-label="Integração API-Football" className="hexa-card p-4 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -296,112 +398,113 @@ export function PerfilPage() {
         </pre>
       </section>
 
-      <section aria-label="Admin prévia" className="hexa-card p-4 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-ink">Admin (jogos recentes da rodada)</h2>
-            <p className="text-xs text-ink2">
-              Lance ou ajuste um placar oficial para recalcular os pontos na hora. Em produção,
-              apenas {jogadores.find((j) => j.papel === 'admin')?.nome ?? 'admin'} edita resultados.
-            </p>
+      {(!supabaseAtivo || jogadorAtual.papel === 'admin') && (
+        <section aria-label="Admin prévia" className="hexa-card p-4 space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-sm font-semibold text-ink">Admin (jogos recentes da rodada)</h2>
+              <p className="text-xs text-ink2">
+                Lance ou ajuste um placar oficial para recalcular os pontos na hora.
+              </p>
+            </div>
+
+            <button
+              id="reset-demo-btn"
+              type="button"
+              onClick={restaurarDemo}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-borda bg-sup2 px-3 py-1.5 text-xs font-semibold text-ink2 hover:text-ink cursor-pointer"
+            >
+              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{supabaseAtivo ? 'Recarregar dados' : 'Restaurar demonstração'}</span>
+            </button>
           </div>
 
-          <button
-            id="reset-demo-btn"
-            type="button"
-            onClick={restaurarDemo}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-borda bg-sup2 px-3 py-1.5 text-xs font-semibold text-ink2 hover:text-ink cursor-pointer"
-          >
-            <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Restaurar demonstração</span>
-          </button>
-        </div>
+          <div className="divide-y divide-borda rounded-xl border border-borda bg-bg/40">
+            {jogos.map((jogo) => {
+              const val = placaresAdmin[jogo.id] ?? {
+                m: jogo.placarReal?.golsMandante ?? 1,
+                v: jogo.placarReal?.golsVisitante ?? 0,
+              };
 
-        <div className="divide-y divide-borda rounded-xl border border-borda bg-bg/40">
-          {jogos.map((jogo) => {
-            const val = placaresAdmin[jogo.id] ?? {
-              m: jogo.placarReal?.golsMandante ?? 1,
-              v: jogo.placarReal?.golsVisitante ?? 0,
-            };
-
-            return (
-              <div
-                key={jogo.id}
-                className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
-              >
-                <div className="min-w-[160px]">
-                  <div className="font-semibold text-ink">
-                    {jogo.mandante} × {jogo.visitante}
+              return (
+                <div
+                  key={jogo.id}
+                  className="flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 text-xs"
+                >
+                  <div className="min-w-[160px]">
+                    <div className="font-semibold text-ink">
+                      {jogo.mandante} × {jogo.visitante}
+                    </div>
+                    <div className="text-[11px] text-ink2">
+                      {jogo.status === 'encerrado' ? 'Encerrado' : 'Aberto'}
+                      {jogo.apiFixtureId ? ` · API #${jogo.apiFixtureId}` : ''}
+                    </div>
                   </div>
-                  <div className="text-[11px] text-ink2">
-                    {jogo.status === 'encerrado' ? 'Encerrado' : 'Aberto'}
-                    {jogo.apiFixtureId ? ` · API #${jogo.apiFixtureId}` : ''}
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-2">
-                  <input
-                    type="number"
-                    min={0}
-                    max={99}
-                    aria-label={`Placar oficial ${jogo.mandante}`}
-                    value={val.m}
-                    onChange={(e) => {
-                      const n = Number.parseInt(e.target.value, 10);
-                      setPlacaresAdmin((prev) => ({
-                        ...prev,
-                        [jogo.id]: {
-                          ...val,
-                          m: Number.isNaN(n) ? 0 : Math.max(0, Math.min(99, n)),
-                        },
-                      }));
-                    }}
-                    className="font-bebas tabular-nums h-9 w-10 rounded-lg border border-borda bg-sup2 text-center text-xl text-ouro-cl"
-                  />
-                  <span className="text-mudo">×</span>
-                  <input
-                    type="number"
-                    min={0}
-                    max={99}
-                    aria-label={`Placar oficial ${jogo.visitante}`}
-                    value={val.v}
-                    onChange={(e) => {
-                      const n = Number.parseInt(e.target.value, 10);
-                      setPlacaresAdmin((prev) => ({
-                        ...prev,
-                        [jogo.id]: {
-                          ...val,
-                          v: Number.isNaN(n) ? 0 : Math.max(0, Math.min(99, n)),
-                        },
-                      }));
-                    }}
-                    className="font-bebas tabular-nums h-9 w-10 rounded-lg border border-borda bg-sup2 text-center text-xl text-ouro-cl"
-                  />
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      min={0}
+                      max={99}
+                      aria-label={`Placar oficial ${jogo.mandante}`}
+                      value={val.m}
+                      onChange={(e) => {
+                        const n = Number.parseInt(e.target.value, 10);
+                        setPlacaresAdmin((prev) => ({
+                          ...prev,
+                          [jogo.id]: {
+                            ...val,
+                            m: Number.isNaN(n) ? 0 : Math.max(0, Math.min(99, n)),
+                          },
+                        }));
+                      }}
+                      className="font-bebas tabular-nums h-9 w-10 rounded-lg border border-borda bg-sup2 text-center text-xl text-ouro-cl"
+                    />
+                    <span className="text-mudo">×</span>
+                    <input
+                      type="number"
+                      min={0}
+                      max={99}
+                      aria-label={`Placar oficial ${jogo.visitante}`}
+                      value={val.v}
+                      onChange={(e) => {
+                        const n = Number.parseInt(e.target.value, 10);
+                        setPlacaresAdmin((prev) => ({
+                          ...prev,
+                          [jogo.id]: {
+                            ...val,
+                            v: Number.isNaN(n) ? 0 : Math.max(0, Math.min(99, n)),
+                          },
+                        }));
+                      }}
+                      className="font-bebas tabular-nums h-9 w-10 rounded-lg border border-borda bg-sup2 text-center text-xl text-ouro-cl"
+                    />
 
-                  <button
-                    id={`admin-save-${jogo.id}`}
-                    type="button"
-                    onClick={() => lancarPlacarOficial(jogo.id, val.m, val.v)}
-                    className="rounded-lg bg-[var(--btn-bg)] px-2.5 py-1.5 font-semibold text-[var(--btn-ink)] cursor-pointer"
-                  >
-                    Encerrar
-                  </button>
-
-                  {jogo.status === 'encerrado' && (
                     <button
+                      id={`admin-save-${jogo.id}`}
                       type="button"
-                      onClick={() => reabrirJogoDemo(jogo.id)}
-                      className="rounded-lg border border-borda bg-sup2 px-2.5 py-1.5 font-medium text-ink2 hover:text-ink cursor-pointer"
+                      onClick={() => lancarPlacarOficial(jogo.id, val.m, val.v)}
+                      className="rounded-lg bg-[var(--btn-bg)] px-2.5 py-1.5 font-semibold text-[var(--btn-ink)] cursor-pointer"
                     >
-                      Reabrir
+                      Encerrar
                     </button>
-                  )}
+
+                    {jogo.status === 'encerrado' && (
+                      <button
+                        type="button"
+                        onClick={() => reabrirJogoDemo(jogo.id)}
+                        className="rounded-lg border border-borda bg-sup2 px-2.5 py-1.5 font-medium text-ink2 hover:text-ink cursor-pointer"
+                      >
+                        Reabrir
+                      </button>
+                    )}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
+              );
+            })}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

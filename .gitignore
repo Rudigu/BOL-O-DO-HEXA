@@ -8,3 +8,8 @@ dist/
 .DS_Store
 supabase/seed/*.sql
 *.xlsx
+apps/web/android/build/
+apps/web/android/.gradle/
+apps/web/android/app/build/
+apps/web/android/local.properties
+apps/web/android/capacitor-cordova-android-plugins/build/

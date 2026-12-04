@@ -1,6 +1,15 @@
 {
+  "bolao": {
+    "id": "bolao-do-hexa",
+    "slug": "bolao-do-hexa",
+    "nome": "Bolão do Hexa",
+    "codigoConvite": "HEXA2026",
+    "plano": "pro",
+    "ativo": true
+  },
   "temporada": {
     "id": "temp-2026",
+    "bolaoId": "bolao-do-hexa",
     "ano": 2026,
     "titulo": "The Best 2026",
     "ativa": true,

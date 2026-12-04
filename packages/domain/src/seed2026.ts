@@ -1,6 +1,7 @@
 import data2026 from './data2026.generated.json' with { type: 'json' };
 import type {
   AliasTime,
+  Bolao,
   Campeonato,
   ClassificacaoCampeonato,
   ConfigPontuacao,
@@ -31,6 +32,8 @@ export const MESES_ABREV = [
   'nov.',
   'dez.',
 ] as const;
+
+export const BOLAO_HEXA_2026: Bolao = data2026.bolao as Bolao;
 
 export const TEMPORADA_2026: Temporada = {
   ...data2026.temporada,

@@ -8,6 +8,8 @@
     "build": "pnpm sync:brand && pnpm --filter @bolao/domain build && pnpm --filter @bolao/web build",
     "test": "pnpm --filter @bolao/domain test",
     "typecheck": "pnpm --filter @bolao/domain build && pnpm -r typecheck",
-    "import:planilha": "python3 scripts/import-planilha.py"
+    "import:planilha": "python3 scripts/import-planilha.py",
+    "sync:android": "node scripts/sync-android-brand.mjs",
+    "android:sync": "pnpm build && pnpm sync:android && pnpm --filter @bolao/web exec cap sync android"
   }
 }
