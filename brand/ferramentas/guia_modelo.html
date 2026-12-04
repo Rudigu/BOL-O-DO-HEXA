@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bolão do Hexa — Guia da marca</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion with work underneath: a trophy-room poster for 7 friends that still documents exact specs
+   IDEA   the gold leaf on a black trophy box: the logo plate, then the spec cards, the app, the sheet
+   PICTURE the horizontal logo large on noite with a gold light, then three real app screens
+   COLOUR noite #0B0D0C ground in both themes, ouro #D4A537 leading, ouro claro for highlights, verde campo for success
+   TYPE   Bebas Neue display + Inter text
+   LAYOUT hero plate full width; sections as bands with two-to-four-column grids; phones scroll sideways under 900px */
+:root{color-scheme:dark;--bg:#0B0D0C;--sup:#15181A;--sup2:#1E2225;--borda:#2A2F33;--ouro:#D4A537;--ouro-cl:#F2CC6B;--ouro-esc:#8A6A1F;--verde:#1FA35B;--verm:#E5484D;--ink:#F4F1E8;--ink2:#A7A29A;--mudo:#7C7770;--prata:#BFC5CC;--bronze:#B87333;--claro:#FAF7EF}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.bebas{font-family:"Bebas Neue",Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(36px,5vw,52px);color:var(--ouro)}
+h3{font-size:26px;color:var(--ink)}
+p{margin:.4em 0 0;max-width:68ch}
+a{color:var(--ouro-cl)}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--ink2);font-size:17px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--borda)}
+.nav .in{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px);overflow-x:auto}
+.nav b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:22px;color:var(--ouro);white-space:nowrap;display:flex;gap:8px;align-items:center}
+.nav b svg{width:28px;height:28px}
+.nav .in>*{flex:none}
+.nav a{color:var(--ink2);text-decoration:none;font-size:14px;white-space:nowrap;padding:8px 2px}
+.nav a:hover,.nav a:focus-visible{color:var(--ouro-cl)}
+.hero{background:radial-gradient(60% 70% at 50% 40%,#2a2210 0%,var(--bg) 70%);text-align:left}
+.plate{display:grid;place-items:center;padding:clamp(24px,5vw,64px) 0}
+.plate svg{width:min(100%,880px);height:auto}
+.hero .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(14em,1fr));gap:16px;border-top:1px solid var(--borda);padding-top:20px}
+.hero .meta div{color:var(--ink2);font-size:15px}
+.hero .meta strong{display:block;font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:34px;color:var(--ink);line-height:1}
+.grid{display:grid;gap:16px;margin-top:28px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.card{background:var(--sup);border:1px solid var(--borda);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.card.claro{background:var(--claro);color:#0B0D0C;border-color:#e4dccb}
+.card .art{display:grid;place-items:center;min-height:180px}
+.card .art svg{max-width:100%;height:auto;max-height:200px}
+.cap{font-size:14px;color:var(--ink2)}
+.card.claro .cap{color:#5d5850}
+.cap code{color:var(--ouro-cl);font-size:13px}
+.card.claro .cap code{color:var(--ouro-esc)}
+.prot{position:relative;display:grid;place-items:center;padding:34px;border:2px dashed var(--ouro-esc);border-radius:8px;background:repeating-linear-gradient(45deg,transparent 0 8px,#1a1710 8px 10px)}
+.prot svg{width:100%;max-width:300px;height:auto;background:var(--bg)}
+.prot span{position:absolute;font-size:13px;color:var(--ouro-cl)}
+.no .art{position:relative;overflow:hidden;border-radius:8px}
+.no .art::after{content:"✕";position:absolute;top:8px;right:10px;color:var(--verm);font-weight:700;font-size:20px}
+.no .cap strong{color:#ff8a80}
+.sw{border-radius:14px;overflow:hidden;border:1px solid var(--borda);background:var(--sup)}
+.sw .chip{height:110px;display:flex;align-items:flex-end;padding:12px;font-family:"Bebas Neue",sans-serif;font-size:28px}
+.sw .t{padding:12px 14px;font-size:14px;color:var(--ink2)}
+.sw .t b{display:block;color:var(--ink);font-size:16px}
+.sw .t code{color:var(--ouro-cl)}
+.ok{color:#4ade80;font-weight:600;white-space:nowrap}
+.warn{color:var(--ouro-cl);font-weight:600;white-space:nowrap}
+.spec{font-family:"Bebas Neue",sans-serif;font-size:clamp(64px,11vw,150px);color:var(--ouro);line-height:.9}
+.scale{width:100%;border-collapse:collapse;margin-top:8px}
+.scale td{border-top:1px solid var(--borda);padding:10px 8px;vertical-align:baseline}
+.scale td:last-child{color:var(--ink2);font-size:14px;white-space:nowrap;text-align:right}
+.masks{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-end}
+.masks figure{margin:0;display:grid;gap:8px;justify-items:center;font-size:13px;color:var(--ink2)}
+.masks .m{overflow:hidden;display:block}
+.masks svg{display:block;width:100%;height:100%}
+.phones{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;margin-top:28px}
+.phone{flex:0 0 300px;scroll-snap-align:start;background:#000;border-radius:40px;padding:10px;border:1px solid #333;box-shadow:0 0 0 2px #1b1b1b}
+.scr{background:var(--bg);border-radius:31px;height:600px;overflow:hidden;display:flex;flex-direction:column;font-size:13px}
+.sb{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:12px;font-weight:600}
+.ab{display:flex;align-items:center;gap:8px;padding:8px 16px 10px}
+.ab svg{width:30px;height:30px}
+.ab .bebas{font-size:26px;color:var(--ouro)}
+.ab small{margin-left:auto;color:var(--ink2);font-size:11px}
+.bd{flex:1;padding:0 14px;overflow:hidden;display:flex;flex-direction:column;gap:6px}
+.lead-card{background:linear-gradient(135deg,#3a2e10,#15181a);border:1px solid var(--ouro-esc);border-radius:16px;padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-end}
+.lead-card .bebas{font-size:42px;color:var(--ouro-cl)}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:center;background:var(--sup);border-radius:12px;padding:6px 12px}
+.row .p{font-family:"Bebas Neue",sans-serif;font-size:22px;text-align:center}
+.row .n{font-weight:600}
+.row .n small{display:block;font-weight:400;color:var(--ink2);font-size:11px}
+.row .v{font-family:"Bebas Neue",sans-serif;font-size:24px;text-align:right}
+.tabbar{display:flex;justify-content:space-around;border-top:1px solid var(--borda);padding:10px 0 18px;font-size:11px;color:var(--mudo)}
+.tabbar .on{color:var(--ouro)}
+.chipl{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;background:var(--sup2);color:var(--ink2)}
+.match{background:var(--sup);border-radius:16px;padding:14px;display:grid;gap:12px}
+.teams{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;text-align:center;font-weight:600}
+.crest{width:44px;height:44px;border-radius:50%;margin:0 auto 6px;display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:20px}
+.score{display:flex;gap:6px;align-items:center}
+.score span{width:48px;height:56px;border-radius:10px;background:var(--sup2);border:1px solid var(--ouro-esc);display:grid;place-items:center;font-family:"Bebas Neue",sans-serif;font-size:36px;color:var(--ouro-cl)}
+.btn{background:var(--ouro);color:var(--bg);border-radius:12px;padding:12px;text-align:center;font-weight:700}
+.pts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:11px;color:var(--ink2)}
+.pts b{display:block;font-family:"Bebas Neue",sans-serif;font-size:22px;font-weight:400}
+.troph{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.troph div{background:var(--sup);border-radius:12px;padding:10px;text-align:center}
+.troph .bebas{font-size:34px;color:var(--ouro-cl)}
+.tit{display:grid;grid-template-columns:1fr auto;gap:4px 8px;background:var(--sup);border-radius:12px;padding:9px 12px}
+.tit b{font-weight:600}
+.tit span{color:var(--ouro-cl);font-weight:600}
+.tit small{grid-column:1/-1;color:var(--ink2);font-size:11px}
+.sheet{margin-top:28px;border:1px solid var(--borda);border-radius:10px;overflow:hidden}
+.sheet .tb{background:#1b1e21;padding:8px 12px;font-size:12px;color:var(--ink2);display:flex;gap:16px;overflow-x:auto;white-space:nowrap}
+.sheet .tb .on{color:var(--ouro)}
+.sheet .wrap{overflow-x:auto;padding:16px}
+.sheet table{border-collapse:collapse;font-size:13px;white-space:nowrap}
+.sheet th{background:var(--sup2);color:var(--ouro);font-weight:600;padding:6px 10px;text-align:right;border-bottom:1px solid var(--ouro-esc)}
+#sh1 th:nth-child(2),#sh1 td:nth-child(2),.mo th:first-child,.mo td:first-child{text-align:left}
+.sheet td{padding:5px 10px;text-align:right;border-left:1px solid var(--borda);font-variant-numeric:tabular-nums}
+.sheet tr:nth-child(even) td{background:var(--sup)}
+.sheet .t1 td{background:#3a2e10 !important;color:var(--ouro-cl);font-weight:700}
+.sheet .t2 td{background:#262a2e !important;color:#e4e7eb}
+.sheet .t3 td{background:#33231a !important;color:#e8a878}
+.sheet .ttl{font-family:"Bebas Neue",sans-serif;font-size:30px;color:var(--ouro);margin-bottom:4px}
+.sheet .sub{font-family:"Bebas Neue",sans-serif;font-size:19px;color:var(--ouro);margin:4px 0 6px}
+.mo td.hi{background:#1e5c3a !important;color:var(--ink)}
+.voice{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:28px}
+.voice div{background:var(--sup);border-radius:14px;padding:18px;border-left:0}
+.voice .bebas{font-size:22px}
+.voice .sim{color:#4ade80}
+.voice .nao{color:#ff8a80}
+.voice ul{margin:8px 0 0;padding-left:18px}
+.voice li{margin:6px 0}
+.files{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px 24px;margin-top:20px;font-size:14px}
+.files code{color:var(--ouro-cl);overflow-wrap:anywhere}
+.files div{border-top:1px solid var(--borda);padding-top:8px;color:var(--ink2)}
+footer{color:var(--mudo);font-size:13px;border-top:1px solid var(--borda)}
+@media(max-width:600px){.phone{flex-basis:280px}.card .art{min-height:140px}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="in">
+  <b>{{simbolo-escuro-mini}}Bolão do Hexa</b>
+  <a href="#logo">Logo</a><a href="#cores">Cores</a><a href="#tipografia">Tipografia</a><a href="#icone">Ícone</a><a href="#app">App</a><a href="#planilhas">Planilhas</a><a href="#voz">Voz</a><a href="#arquivos">Arquivos</a>
+</div></nav>
+
+<header class="band hero"><div class="in">
+  <div class="plate">{{logo-horizontal-escuro-sembg}}</div>
+  <div class="meta">
+    <div><strong>Escuro premium</strong>Quase preto com ouro de troféu. O tema escuro é o padrão; o claro é a variação.</div>
+    <div><strong>6 estrelas</strong>O hexa em arco sobre a taça. Seis estrelas, nunca cinco nem sete.</div>
+    <div><strong>7 jogadores</strong>Bryan, Danilo, Diego, Leo, Paulo, Rodrigo e Yuri.</div>
+    <div><strong>Planilha → App</strong>A mesma paleta nas planilhas de 2026 e 2027 e no futuro app Android.</div>
+  </div>
+</div></header>
+
+<section class="band" id="logo"><div class="in">
+  <h2>Logo</h2>
+  <p class="lead">A taça é o prêmio da temporada; as seis estrelas em arco são o hexa. O nome usa Bebas Neue convertida em curvas, então os arquivos abrem iguais em qualquer lugar.</p>
+  <div class="grid g2">
+    <div class="card"><div class="art">{{logo-horizontal-escuro}}</div><div class="cap"><b>Horizontal</b>: uso principal, em cabeçalhos e capas. <code>logo-horizontal-escuro.svg</code></div></div>
+    <div class="card claro"><div class="art">{{logo-horizontal-claro}}</div><div class="cap"><b>Sobre fundo claro</b>: a taça passa para o ouro escuro. <code>logo-horizontal-claro.svg</code></div></div>
+  </div>
+  <div class="grid g4">
+    <div class="card"><div class="art">{{logo-vertical-escuro}}</div><div class="cap"><b>Vertical</b>: telas de abertura, camisas, posts quadrados.</div></div>
+    <div class="card"><div class="art">{{simbolo-escuro}}</div><div class="cap"><b>Símbolo</b>: avatar do grupo, ícone e marca d'água.</div></div>
+    <div class="card"><div class="art">{{monograma-h6}}</div><div class="cap"><b>Monograma H6</b>: abaixo de 32 px, onde as estrelas somem.</div></div>
+    <div class="card"><div class="art" style="background:var(--ouro);border-radius:8px">{{logo-vertical-mono-preto}}</div><div class="cap"><b>Monocromático</b>: preto, branco ou ouro, para bordado, carimbo ou fundo colorido.</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card">
+      <h3>Área de proteção e tamanho mínimo</h3>
+      <div class="prot">{{logo-horizontal-escuro}}<span style="top:8px;left:50%;transform:translateX(-50%)">x</span><span style="left:12px;top:50%">x</span></div>
+      <div class="cap">Deixe livre em volta do logo uma margem igual à altura do “HEXA” dividida por dois (x). Tamanho mínimo: horizontal com 120 px de largura; símbolo com 24 px; abaixo disso, use o monograma.</div>
+    </div>
+    <div class="card">
+      <h3>Não faça</h3>
+      <div class="grid g2" style="margin-top:0;grid-template-columns:repeat(2,minmax(0,1fr))">
+        <div class="no"><div class="art" style="min-height:110px">{{simbolo-escuro-stretch}}</div><div class="cap"><strong>Esticar</strong> ou achatar</div></div>
+        <div class="no"><div class="art" style="min-height:110px">{{simbolo-escuro-hue}}</div><div class="cap"><strong>Trocar o ouro</strong> por outra cor</div></div>
+        <div class="no"><div class="art" style="min-height:110px;background:repeating-linear-gradient(60deg,#1FA35B 0 14px,#E5484D 14px 28px,#F2CC6B 28px 42px)">{{simbolo-mono-preto-small}}</div><div class="cap"><strong>Fundo poluído</strong> sem contraste</div></div>
+        <div class="no"><div class="art" style="min-height:110px">{{simbolo-escuro-rot}}</div><div class="cap"><strong>Girar</strong> ou mudar o nº de estrelas</div></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="cores" style="background:var(--sup)"><div class="in">
+  <h2>Cores</h2>
+  <p class="lead">O noite é a base de tudo, e o ouro é a única cor de marca. O verde campo marca acerto e jogo em andamento; o vermelho só aparece para erro. O contraste é medido contra o fundo noite (#0B0D0C).</p>
+  <div class="grid g4" id="sw"></div>
+  <h3 style="margin-top:36px">Pódio e destaques da planilha</h3>
+  <div class="grid g4" id="sw2"></div>
+</div></section>
+
+<section class="band" id="tipografia"><div class="in">
+  <h2>Tipografia</h2>
+  <div class="grid g2">
+    <div class="card">
+      <div class="spec">Hexa 23.702</div>
+      <div class="cap"><b>Bebas Neue</b>: títulos, placares e números do ranking, sempre em maiúsculas e com espaçamento normal. Google Fonts, licença OFL.</div>
+    </div>
+    <div class="card">
+      <div style="font-size:clamp(28px,4vw,40px);font-weight:700;line-height:1.1">Danilo segue no topo, 482 pontos à frente.</div>
+      <p style="color:var(--ink2)">Inter: texto, tabelas, botões e rótulos. Use 400 no corpo, 600 em nomes e botões e 700 só em destaques. Nas tabelas, os números ficam alinhados à direita.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px"><table class="scale">
+    <tr><td><span class="bebas" style="font-size:48px;color:var(--ouro)">Display</span></td><td>Bebas Neue · 48 px</td></tr>
+    <tr><td><span class="bebas" style="font-size:28px;color:var(--ouro)">Título de aba</span></td><td>Bebas Neue · 28 px</td></tr>
+    <tr><td><span style="font-size:20px;font-weight:600">Subtítulo de seção</span></td><td>Inter 600 · 20 px</td></tr>
+    <tr><td><span style="font-size:16px">Corpo de texto e células da tabela</span></td><td>Inter 400 · 16 px</td></tr>
+    <tr><td><span style="font-size:12px;color:var(--ink2)">Legenda, data de atualização</span></td><td>Inter 500 · 12 px</td></tr>
+  </table></div>
+</div></section>
+
+<section class="band" id="icone" style="background:var(--sup)"><div class="in">
+  <h2>Ícone do app</h2>
+  <p class="lead">Ícone adaptativo do Android: a taça e as estrelas ficam dentro da zona segura de 66 dp, sobre o fundo noite. Por isso o ícone funciona em qualquer máscara de launcher, e a camada monocromática já vem pronta para os ícones temáticos.</p>
+  <div class="masks" style="margin-top:28px">
+    <figure><span class="m" style="width:132px;height:132px;border-radius:50%">{{icone-app}}</span>Círculo</figure>
+    <figure><span class="m" style="width:132px;height:132px;border-radius:32%">{{icone-app}}</span>Squircle</figure>
+    <figure><span class="m" style="width:132px;height:132px;border-radius:18px">{{icone-app}}</span>Quadrado arredondado</figure>
+    <figure><span class="m" style="width:132px;height:132px;border-radius:50% 50% 50% 18%">{{icone-app}}</span>Gota</figure>
+    <figure><span class="m" style="width:48px;height:48px;border-radius:50%">{{icone-app}}</span>48 dp</figure>
+    <figure><span class="m" style="width:32px;height:32px;border-radius:8px">{{monograma-h6}}</span>32 px (favicon)</figure>
+  </div>
+</div></section>
+
+<section class="band" id="app"><div class="in">
+  <h2>App Android</h2>
+  <p class="lead">Três telas de referência para o app. O ranking e o mural usam os dados reais da planilha de 2026; o jogo da tela de palpite é só um exemplo.</p>
+  <div class="phones">
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>18:24</span><span>5G ▮▮▮</span></div>
+      <div class="ab">{{simbolo-escuro-mini}}<span class="bebas">The Best 2026</span><small>atualizado 03/12</small></div>
+      <div class="bd" id="rank"></div>
+      <div class="tabbar"><span class="on">Ranking</span><span>Palpites</span><span>Mural</span><span>Perfil</span></div>
+    </div></div>
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>18:24</span><span>5G ▮▮▮</span></div>
+      <div class="ab">{{simbolo-escuro-mini}}<span class="bebas">Palpite</span><small>fecha em 2h10</small></div>
+      <div class="bd">
+        <span class="chipl">Brasileirão 2026 · exemplo</span>
+        <div class="match">
+          <div class="teams">
+            <div><div class="crest" style="background:#1f2225;color:var(--ouro-cl)">MAN</div>Mandante</div>
+            <div class="score"><span>2</span><b style="color:var(--mudo)">×</b><span>1</span></div>
+            <div><div class="crest" style="background:#1f2225;color:var(--ink2)">VIS</div>Visitante</div>
+          </div>
+          <div class="btn">Salvar palpite</div>
+        </div>
+        <div class="match">
+          <div style="font-weight:600">Como pontua</div>
+          <div class="pts"><div><b style="color:var(--ouro)">25</b>placar exato</div><div><b style="color:#4ade80">15+</b>vencedor e gols</div><div><b style="color:#4ade80">10+</b>vencedor</div><div><b style="color:#ff8a80">0</b>errou</div></div>
+        </div>
+        <div class="row"><span class="p" style="color:var(--ouro)">★</span><span class="n">MVP da rodada<small>Danilo · 15 MVPs no ano</small></span><span class="v" style="color:var(--ouro-cl)">15</span></div>
+      </div>
+      <div class="tabbar"><span>Ranking</span><span class="on">Palpites</span><span>Mural</span><span>Perfil</span></div>
+    </div></div>
+    <div class="phone"><div class="scr">
+      <div class="sb"><span>18:24</span><span>5G ▮▮▮</span></div>
+      <div class="ab">{{simbolo-escuro-mini}}<span class="bebas">Mural dos Campeões</span></div>
+      <div class="bd" id="mural"></div>
+      <div class="tabbar"><span>Ranking</span><span>Palpites</span><span class="on">Mural</span><span>Perfil</span></div>
+    </div></div>
+  </div>
+</div></section>
+
+<section class="band" id="planilhas" style="background:var(--sup)"><div class="in">
+  <h2>Nas planilhas</h2>
+  <p class="lead">O tema está aplicado dentro das 12 abas das duas planilhas: fundo noite, linhas alternadas, cabeçalhos em ouro, títulos em Bebas Neue, células de digitar em ouro claro e formatações condicionais recoloridas. Só a formatação mudou; valores e fórmulas continuam iguais. Abra a <a href="https://docs.google.com/spreadsheets/d/16IO9NayyXh3TwrAWBPNBkpclwcT33xPdZ4QqddVKLg4/edit">planilha de 2026</a> ou a <a href="https://docs.google.com/spreadsheets/d/1NIjvYp1zRRkEDp47TdfxYQDg4ZDEALH9vDlIYANbbM0/edit">planilha de 2027</a>.</p>
+  <div class="sheet">
+    <div class="tb"><span class="on">Painel</span><span>Mural dos Campeões</span><span>Campeonatos</span><span>MVP Rodada</span><span>Palpites</span><span>Jogos</span><span>Config</span></div>
+    <div class="wrap">
+      <div class="ttl">Bolão do Hexa 2026</div>
+      <div class="sub">Classificação geral (The Best 2026)</div>
+      <table id="sh1"></table>
+      <div class="sub" style="margin-top:18px">Pontos por mês</div>
+      <table class="mo" id="sh2"></table>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="voz"><div class="in">
+  <h2>Voz</h2>
+  <p class="lead">É uma resenha entre amigos, com provocação leve, frases curtas e números exatos. Quem está na frente é celebrado, e quem está atrás é chamado para a briga, nunca humilhado.</p>
+  <div class="voice">
+    <div><span class="bebas sim">Assim</span><ul>
+      <li>“Danilo segue no topo, 482 pontos à frente.”</li>
+      <li>“Leo levou novembro: 3.503 pontos.”</li>
+      <li>“Palpites fecham em 2 horas.”</li>
+      <li>“Placar exato! +25.”</li>
+    </ul></div>
+    <div><span class="bebas nao">Evite</span><ul>
+      <li>“Atualização de classificação disponível.”</li>
+      <li>“Você está em último 😂”</li>
+      <li>“ATENÇÃO!!! PRAZO ENCERRANDO!!!”</li>
+      <li>Abreviar nome de jogador ou de campeonato sem padrão.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="arquivos" style="background:var(--sup)"><div class="in">
+  <h2>Arquivos</h2>
+  <p class="lead">Tudo está no repositório <code>rudigu/bol-o-do-hexa</code>, branch <code>claude/bolao-visual-identity-j4fmrw</code>, pasta <code>brand/</code>.</p>
+  <div class="files">
+    <div><code>logo/*.svg</code><br>Logos horizontal, vertical e símbolo em 5 variações (escuro, claro, ouro, branco, preto), mais o monograma e o ícone</div>
+    <div><code>logo/png/</code><br>Todos os logos em PNG com fundo transparente, com 512 e 1024 px</div>
+    <div><code>android/</code><br>Ícone adaptativo, colors.xml, themes.xml (Material 3), Color.kt e Type.kt (Compose)</div>
+    <div><code>tokens.json</code><br>Cores, fontes, tamanhos, raios e espaçamentos</div>
+    <div><code>fontes/</code><br>Bebas Neue (OFL). A Inter está no Google Fonts.</div>
+    <div><code>ferramentas/</code><br>Scripts que geram os SVGs e os PNGs e este guia</div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">Bolão do Hexa · guia da marca v1.0 · dezembro de 2026</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>n.toLocaleString("pt-BR");
+const ranking=[["Danilo",23702,15],["Leo",23220,10],["Rodrigo",23183,11],["Diego",20494,4],["Yuri",19818,8],["Paulo",15280,2],["Bryan",12009,2]];
+const medal=["var(--ouro)","var(--prata)","var(--bronze)"];
+const top=ranking[0][1];
+document.getElementById("rank").innerHTML=
+ `<div class="lead-card"><div><div style="color:var(--ink2);font-size:11px">Líder</div><div class="bebas">${esc(ranking[0][0])}</div></div><div class="bebas" style="font-size:34px;color:var(--ink)">${fmt(top)}</div></div>`+
+ ranking.slice(1).map((r,i)=>`<div class="row"><span class="p" style="color:${medal[i+1]||"var(--mudo)"}">${i+2}</span><span class="n">${esc(r[0])}<small>${fmt(top-r[1])} atrás · ${r[2]} MVPs</small></span><span class="v">${fmt(r[1])}</span></div>`).join("");
+const mural=[["Brasileirão 2026","Danilo",3132,"Leo (2.716)"],["Estadual 2026","Leo",1326,"Danilo (1.296)"],["Copa Europa 25/26","Rodrigo",343,"Danilo (340)"],["Europa League 25/26","Rodrigo",488,"Danilo (459)"],["Premier League 25/26","Leo",1731,"Rodrigo (1.682)"]];
+const titulos={Danilo:3,Leo:3,Rodrigo:2};
+document.getElementById("mural").innerHTML=
+ `<div class="troph">${Object.entries(titulos).map(([n,t])=>`<div><div class="bebas">${t}</div>${esc(n)}</div>`).join("")}</div>`+
+ mural.map(m=>`<div class="tit"><b>${esc(m[0])}</b><span>${esc(m[1])}</span><small>${fmt(m[2])} pts · vice: ${esc(m[3])}</small></div>`).join("");
+const cores=[["Noite","#0B0D0C","Fundo principal","—",1],["Superfície","#15181A","Cartões, linha alternada","—",1],["Superfície 2","#1E2225","Cabeçalhos, campos de entrada","—",1],["Borda","#2A2F33","Divisórias","—",1],
+ ["Ouro","#D4A537","Cor da marca, títulos","8,6:1",0],["Ouro claro","#F2CC6B","Destaque, valor digitável","12,6:1",0],["Ouro escuro","#8A6A1F","Bordas; ouro sobre claro","5,1:1 no branco",0],["Texto","#F4F1E8","Texto principal","17,3:1",0],
+ ["Texto 2","#A7A29A","Texto secundário","7,7:1",0],["Mudo","#7C7770","Só itens encerrados","4,4:1",2],["Verde campo","#1FA35B","Acerto, em andamento","6,0:1",0],["Vermelho","#E5484D","Erro, zerou","5,0:1",0]];
+const sw=(c)=>`<div class="sw"><div class="chip" style="background:${c[1]};color:${c[4]===1?"#A7A29A":"#0B0D0C"}">${esc(c[0])}</div><div class="t"><b><code>${c[1]}</code></b>${esc(c[2])}<br>${c[3]==="—"?"Fundo":`<span class="${c[4]===2?"warn":"ok"}">${c[3]}</span>${c[4]===2?" (abaixo de AA; só para desativado)":" AA"}`}</div></div>`;
+document.getElementById("sw").innerHTML=cores.map(sw).join("");
+const pod=[["Medalha ouro","#D4A537","1º lugar","#3A2E10"],["Medalha prata","#BFC5CC","2º lugar","#262A2E"],["Medalha bronze","#B87333","3º lugar","#33231A"],["Gradiente de pontos","#1E5C3A","Mês forte na planilha","#15181A"]];
+document.getElementById("sw2").innerHTML=pod.map(p=>`<div class="sw"><div class="chip" style="background:linear-gradient(90deg,${p[3]} 0 50%,${p[1]} 50%);color:${p[1]}">${esc(p[0])}</div><div class="t"><b><code>${p[1]}</code></b>${esc(p[2])}; fundo da linha <code>${p[3]}</code></div></div>`).join("");
+const cls=["t1","t2","t3"];
+document.getElementById("sh1").innerHTML=`<tr><th>Pos</th><th>Jogador</th><th>Pontos</th><th>Atrás do líder</th></tr>`+ranking.map((r,i)=>`<tr class="${cls[i]||""}"><td>${i+1}</td><td>${esc(r[0])}</td><td>${fmt(r[1])}</td><td>${fmt(top-r[1])}</td></tr>`).join("");
+const meses=["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov."];
+const mes={Danilo:[1504,1947,1825,2545,2473,1712,957,1708,2471,2755,3454],Leo:[1516,2025,1625,2409,2303,1455,1024,1785,2350,2844,3503],Rodrigo:[1465,1970,1498,2706,2346,1598,920,1735,2306,2722,3457],Diego:[1467,1915,1276,2405,1633,1455,970,1395,1691,2802,3073]};
+const lim=2700;
+document.getElementById("sh2").innerHTML=`<tr><th>Jogador</th>${meses.map(m=>`<th>${m}</th>`).join("")}</tr>`+Object.entries(mes).map(([n,v])=>`<tr><td>${esc(n)}</td>${v.map(x=>`<td class="${x>=lim?"hi":""}">${fmt(x)}</td>`).join("")}</tr>`).join("");
+}
+</script>
+</body>
+</html>
