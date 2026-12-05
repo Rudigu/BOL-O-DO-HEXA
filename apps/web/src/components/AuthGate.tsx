@@ -23,8 +23,11 @@ export function AuthGate() {
   const [aviso, setAviso] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
 
+  const baseUrl = import.meta.env.BASE_URL;
   const logoSrc =
-    tema === 'claro' ? '/brand/logo-horizontal-claro.svg' : '/brand/logo-horizontal-escuro.svg';
+    tema === 'claro'
+      ? `${baseUrl}brand/logo-horizontal-claro.svg`
+      : `${baseUrl}brand/logo-horizontal-escuro.svg`;
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -45,7 +48,7 @@ export function AuthGate() {
         const { error } = await supabase.auth.signInWithOtp({
           email: emailLimpo,
           options: {
-            emailRedirectTo: window.location.origin,
+            emailRedirectTo: new URL(import.meta.env.BASE_URL, window.location.origin).toString(),
           },
         });
         if (error) throw error;

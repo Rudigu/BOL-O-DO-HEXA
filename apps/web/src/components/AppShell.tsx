@@ -21,8 +21,11 @@ const ABAS: Array<{ id: AbaAtiva; label: string; Icon: typeof Trophy }> = [
 
 export function AppShell({ aba, onChangeAba, titulo, meta, children }: AppShellProps) {
   const { tema, jogadorAtual } = useBolao();
+  const baseUrl = import.meta.env.BASE_URL;
   const simboloSrc =
-    tema === 'claro' ? '/brand/simbolo-claro.svg' : '/brand/simbolo-escuro.svg';
+    tema === 'claro'
+      ? `${baseUrl}brand/simbolo-claro.svg`
+      : `${baseUrl}brand/simbolo-escuro.svg`;
 
   return (
     <div className="min-h-screen flex flex-col bg-bg text-ink">
