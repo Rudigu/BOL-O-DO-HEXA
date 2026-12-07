@@ -1,0 +1,44 @@
+name: Placares (ESPN)
+
+# Busca os placares a cada 30 min e publica placares.json na branch "dados-placares".
+# O Apps Script da planilha lê esse arquivo (a ESPN bloqueia o IP do Google, o GitHub não).
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: placares
+  cancel-in-progress: false
+
+jobs:
+  coletar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Baixar a versão publicada
+        run: curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/dados-placares/placares.json" -o "$RUNNER_TEMP/anterior.json" || true
+
+      - name: Coletar na ESPN
+        run: node automacao/placares/coletar_espn.mjs "$RUNNER_TEMP/novo.json" "$RUNNER_TEMP/anterior.json"
+
+      - name: Publicar (só se mudou)
+        run: |
+          if [ ! -f "$RUNNER_TEMP/novo.json" ]; then echo "Nada a publicar."; exit 0; fi
+          git config user.name "placares-bot"
+          git config user.email "placares-bot@users.noreply.github.com"
+          git checkout --orphan dados-placares
+          git rm -rf --quiet .
+          cp "$RUNNER_TEMP/novo.json" placares.json
+          git add placares.json
+          git commit --quiet -m "Placares $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --force origin dados-placares

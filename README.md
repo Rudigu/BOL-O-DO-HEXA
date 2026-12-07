@@ -40,3 +40,12 @@ python3 brand/ferramentas/gerar_logos.py   # SVGs (texto convertido em curvas)
 node brand/ferramentas/exportar_png.js     # PNGs (requer playwright)
 python3 brand/ferramentas/gerar_guia.py    # brand/guia/index.html
 ```
+
+## Placares automáticos (ESPN)
+
+O Apps Script não consegue ler a ESPN (ela bloqueia o IP do Google), então um robô do GitHub faz a coleta:
+
+- `.github/workflows/placares.yml` roda a cada 30 min, executa `automacao/placares/coletar_espn.mjs` e publica `placares.json` na branch `dados-placares` (só quando algo mudou).
+- `automacao/placares/apps-script-relay.gs` é o trecho que se cola no `Código.gs` da planilha: lê esse arquivo e entrega os jogos no formato da API-Football.
+- A fonte é uma API **não oficial** da ESPN; ela pode mudar ou bloquear o GitHub sem aviso. Se o fluxo ficar vermelho, é isso.
+- Para incluir outra liga, acrescente o código dela em `LIGAS` no `coletar_espn.mjs`.
