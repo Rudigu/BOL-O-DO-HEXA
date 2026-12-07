@@ -19,21 +19,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+
+      # O repositório usa SHA-256, que o actions/checkout não suporta: clonamos com o git direto.
+      - name: Obter o código
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" repo
 
       - name: Baixar a versão publicada
         run: curl -fsS "https://raw.githubusercontent.com/${{ github.repository }}/dados-placares/placares.json" -o "$RUNNER_TEMP/anterior.json" || true
 
       - name: Coletar na ESPN
-        run: node automacao/placares/coletar_espn.mjs "$RUNNER_TEMP/novo.json" "$RUNNER_TEMP/anterior.json"
+        run: node repo/automacao/placares/coletar_espn.mjs "$RUNNER_TEMP/novo.json" "$RUNNER_TEMP/anterior.json"
 
       - name: Publicar (só se mudou)
         run: |
           if [ ! -f "$RUNNER_TEMP/novo.json" ]; then echo "Nada a publicar."; exit 0; fi
+          cd repo
           git config user.name "placares-bot"
           git config user.email "placares-bot@users.noreply.github.com"
           git checkout --orphan dados-placares
