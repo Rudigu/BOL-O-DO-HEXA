@@ -18,6 +18,8 @@ export const LIGAS = [
   // copas e seleções (códigos não confirmados: se algum não existir, aparece só como aviso no log)
   'eng.fa', 'eng.league_cup', 'esp.copa_del_rey', 'ita.coppa_italia', 'ger.dfb_pokal', 'fra.coupe_de_france',
   'uefa.nations', 'fifa.friendly', 'uefa.super_cup',
+  // planilha 2027 (também não confirmados)
+  'uefa.europa.conf', 'bra.copa_do_nordeste', 'bra.camp.pernambucano', 'arg.copa', 'col.copa', 'uru.copa',
 ];
 
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
