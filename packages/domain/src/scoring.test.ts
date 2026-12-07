@@ -188,8 +188,8 @@ describe('helpers de rodada, API-Football e De-Para', () => {
   });
 });
 
-describe('dados reais importados de 04/12/2026', () => {
-  it('reproduz exatamente o Painel 2026 de 04/12/2026', () => {
+describe('dados reais importados de 07/12/2026', () => {
+  it('reproduz exatamente o Painel 2026 de 07/12/2026', () => {
     const ranking = calcularRankingGeral(
       JOGADORES_2026,
       TOTAIS_GERAIS_2026,
@@ -198,13 +198,13 @@ describe('dados reais importados de 04/12/2026', () => {
       MVPS_MES_CONTAGEM_2026,
     );
     expect(ranking.map((r) => [r.posicao, r.nome, r.pontos, r.atrasDoLider, r.mvps, r.mvpsMes])).toEqual([
-      [1, 'Danilo', 23752, 0, 15, 4],
-      [2, 'Leo', 23303, 449, 10, 5],
-      [3, 'Rodrigo', 23281, 471, 11, 1],
-      [4, 'Diego', 20573, 3179, 4, 0],
-      [5, 'Yuri', 19897, 3855, 8, 0],
-      [6, 'Paulo', 15375, 8377, 2, 0],
-      [7, 'Bryan', 12043, 11709, 2, 0],
+      [1, 'Danilo', 24158, 0, 15, 4],
+      [2, 'Leo', 23700, 458, 10, 5],
+      [3, 'Rodrigo', 23636, 522, 11, 1],
+      [4, 'Diego', 21001, 3157, 5, 0],
+      [5, 'Yuri', 20290, 3868, 8, 0],
+      [6, 'Paulo', 15679, 8479, 2, 0],
+      [7, 'Bryan', 12435, 11723, 2, 0],
     ]);
   });
 
@@ -218,25 +218,25 @@ describe('dados reais importados de 04/12/2026', () => {
     }
   });
 
-  it('mantém 14 campeões encerrados, 10 campeonatos em andamento e 15 jogos com API', () => {
+  it('mantém 15 campeões encerrados, 9 campeonatos em andamento e 38 jogos com API', () => {
     const mural = calcularMuralCampeoes(TITULOS_MURAL_2026);
-    expect(mural.titulos).toHaveLength(14);
+    expect(mural.titulos).toHaveLength(15);
     expect(mural.contagemPorJogador).toEqual([
       { jogadorId: 'jog-danilo', nome: 'Danilo', titulos: 6 },
-      { jogadorId: 'jog-leo', nome: 'Leo', titulos: 4 },
+      { jogadorId: 'jog-leo', nome: 'Leo', titulos: 5 },
       { jogadorId: 'jog-rodrigo', nome: 'Rodrigo', titulos: 3 },
       { jogadorId: 'jog-yuri', nome: 'Yuri', titulos: 1 },
     ]);
 
     expect(BOLAO_HEXA_2026.slug).toBe('bolao-do-hexa');
     expect(BOLAO_HEXA_2026.plano).toBe('pro');
-    expect(CLASSIFICACOES_CAMPEONATOS_2026.filter((c) => c.status === 'ativo')).toHaveLength(10);
+    expect(CLASSIFICACOES_CAMPEONATOS_2026.filter((c) => c.status === 'ativo')).toHaveLength(9);
     expect(LIGAS_PREFERENCIAS_2026.length).toBeGreaterThanOrEqual(34);
-    expect(ALIASES_TIMES_2026).toHaveLength(15);
-    expect(JOGOS_RECENTES_2026).toHaveLength(15);
-    expect(PALPITES_RECENTES_2026.length).toBeGreaterThanOrEqual(100);
-    expect(RESUMO_IMPORTACAO_2026.totalJogos).toBe(2796);
-    expect(RESUMO_IMPORTACAO_2026.totalPalpites).toBe(20349);
+    expect(ALIASES_TIMES_2026).toHaveLength(19);
+    expect(JOGOS_RECENTES_2026).toHaveLength(38);
+    expect(PALPITES_RECENTES_2026.length).toBeGreaterThanOrEqual(260);
+    expect(RESUMO_IMPORTACAO_2026.totalJogos).toBe(2845);
+    expect(RESUMO_IMPORTACAO_2026.totalPalpites).toBe(20675);
     expect(RESUMO_IMPORTACAO_2026.divergencias).toBe(0);
   });
 
@@ -262,8 +262,8 @@ describe('dados reais importados de 04/12/2026', () => {
       liderMesPontos: 3503,
       prazoProximoPalpite: '1h30',
     });
-    expect(texto).toContain('Danilo segue no topo com 23.752 pontos.');
-    expect(texto).toContain('Leo está a 449 pontos da liderança');
+    expect(texto).toContain('Danilo segue no topo com 24.158 pontos.');
+    expect(texto).toContain('Leo está a 458 pontos da liderança');
     expect(texto).not.toContain('ATENÇÃO!!!');
   });
 });

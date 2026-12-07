@@ -105,6 +105,17 @@ def parse_int_opt(val: str | None) -> int | None:
     return int(round(float(val)))
 
 
+def parse_api_fixture_id(val: str | None) -> int | None:
+    if val is None or val == '':
+        return None
+    s = str(val).strip()
+    if s.lower().startswith('espn:'):
+        s = s[5:].strip()
+    if not s:
+        return None
+    return int(round(float(s)))
+
+
 def load_workbook_sheets(xlsx_path: Path) -> dict[str, dict[int, dict[str, str]]]:
     with zipfile.ZipFile(xlsx_path) as z:
         sst: list[str] = []
@@ -423,7 +434,7 @@ def importar(xlsx_path: Path, app_json_out: Path | None, sql_out: Path | None) -
         campeonato_nome = row.get('D', '').strip()
         jogo_nome = row.get('E', '').strip()
         mandante, visitante = split_teams(jogo_nome, row.get('F'), row.get('G'))
-        api_id = parse_int_opt(row.get('H'))
+        api_id = parse_api_fixture_id(row.get('H'))
         gols_m_api = parse_int_opt(row.get('I'))
         gols_v_api = parse_int_opt(row.get('J'))
         status_api = row.get('K', '').strip() or None
@@ -519,7 +530,11 @@ def importar(xlsx_path: Path, app_json_out: Path | None, sql_out: Path | None) -
             continue
         chave_canon = key_to_canonical_chave.get(chave_orig)
         if not chave_canon:
-            raise SystemExit(f'ERRO Palpites R{rnum}: jogo "{chave_orig}" não encontrado em Jogos.')
+            print(
+                f'AVISO Palpites R{rnum}: jogo "{chave_orig}" não encontrado em Jogos (ignorado, igual ao Painel).',
+                file=sys.stderr,
+            )
+            continue
         jogo = jogos_by_chave[chave_canon]
 
         jogador_nome = row.get('B', '').strip()
