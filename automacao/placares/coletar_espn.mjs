@@ -15,6 +15,9 @@ export const LIGAS = [
   'bra.1', 'bra.2', 'bra.copa_do_brazil',
   'arg.1', 'col.1', 'uru.1', 'mex.1',
   'conmebol.libertadores', 'conmebol.sudamericana', 'uefa.champions', 'uefa.europa',
+  // copas e seleções (códigos não confirmados: se algum não existir, aparece só como aviso no log)
+  'eng.fa', 'eng.league_cup', 'esp.copa_del_rey', 'ita.coppa_italia', 'ger.dfb_pokal', 'fra.coupe_de_france',
+  'uefa.nations', 'fifa.friendly', 'uefa.super_cup',
 ];
 
 const BASE = 'https://site.api.espn.com/apis/site/v2/sports/soccer';
