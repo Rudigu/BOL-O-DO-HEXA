@@ -17,35 +17,41 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    if: ${{ secrets.VERCEL_TOKEN != '' }}
     env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
       VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
       VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
     steps:
       - name: Checkout
+        if: env.VERCEL_TOKEN != ''
         uses: actions/checkout@v7
 
       - name: Setup pnpm
+        if: env.VERCEL_TOKEN != ''
         uses: pnpm/action-setup@v6
         with:
           version: 12.21.0
 
       - name: Setup Node.js
+        if: env.VERCEL_TOKEN != ''
         uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
 
       - name: Instalar dependências
+        if: env.VERCEL_TOKEN != ''
         run: pnpm install --frozen-lockfile
 
       - name: Build do aplicativo Web + PWA
+        if: env.VERCEL_TOKEN != ''
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL || secrets.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY || secrets.VITE_SUPABASE_ANON_KEY }}
         run: pnpm run build
 
       - name: Publicar na Vercel (prebuilt)
+        if: env.VERCEL_TOKEN != ''
         run: |
           mkdir -p .vercel/output/static
           cp -r apps/web/dist/. .vercel/output/static/
@@ -65,4 +71,4 @@ jobs:
             ]
           }
           EOF
-          npx -y vercel@latest deploy --prebuilt --prod --token="${{ secrets.VERCEL_TOKEN }}" --yes
+          npx -y vercel@latest deploy --prebuilt --prod --token="$VERCEL_TOKEN" --yes
