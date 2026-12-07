@@ -30,7 +30,9 @@ const LIGAS_ESPN_ = {
   'arg.1': [128, 'Liga Profesional Argentina'], 'col.1': [239, 'Primera A'], 'uru.1': [268, 'Primera División Uruguay'], 'mex.1': [262, 'Liga MX'],
   'conmebol.libertadores': [13, 'Libertadores'], 'conmebol.sudamericana': [11, 'Sul-Americana'],
   'uefa.champions': [2, 'Champions League'], 'uefa.europa': [3, 'Europa League'], 'uefa.nations': [5, 'Nations League'],
-  'fifa.friendly': [10, 'Amistosos de seleções'], 'uefa.super_cup': [531, 'Supercopa da UEFA']
+  'fifa.friendly': [10, 'Amistosos de seleções'], 'uefa.super_cup': [531, 'Supercopa da UEFA'],
+  'uefa.europa.conf': [848, 'Conference League'], 'bra.copa_do_nordeste': [612, 'Copa do Nordeste'], 'bra.camp.pernambucano': [622, 'Pernambucano'],
+  'arg.copa': [130, 'Copa Argentina'], 'col.copa': [241, 'Copa Colombia'], 'uru.copa': [930, 'Copa Uruguay']
 };
 
 const RELAY_URL = 'https://raw.githubusercontent.com/Rudigu/BOL-O-DO-HEXA/dados-placares/placares.json';
