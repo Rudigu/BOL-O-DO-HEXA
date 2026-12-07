@@ -1,7 +1,7 @@
 // Coleta os placares na API pública (não oficial) da ESPN e grava um JSON simples.
 // Uso:  node automacao/placares/coletar_espn.mjs <saida.json> [anterior.json]
 //
-// - Busca ontem, hoje e amanhã (UTC) de cada liga em LIGAS, uma chamada por liga.
+// - Busca ontem, hoje e amanhã (UTC) de cada liga em LIGAS, uma chamada por liga e por dia.
 // - Se o resultado for igual ao arquivo anterior, não grava a saída (o fluxo então não publica nada).
 // - Se TODAS as ligas falharem (bloqueio, queda), termina com erro para o fluxo ficar vermelho.
 //
@@ -64,8 +64,8 @@ export function normalizar(json, liga) {
 
 const ymd = (d) => d.toISOString().slice(0, 10).replaceAll('-', '');
 
-async function buscarLiga(liga, faixa) {
-  const url = `${BASE}/${liga}/scoreboard?dates=${faixa}&limit=300`;
+async function buscarDia(liga, dia) {
+  const url = `${BASE}/${liga}/scoreboard?dates=${dia}`;
   const r = await fetch(url, { headers: { 'User-Agent': 'bolao-hexa-placares/1.0' } });
   const texto = await r.text();
   if (!r.ok) throw new Error(`HTTP ${r.status}: ${texto.slice(0, 120).replace(/\s+/g, ' ')}`);
@@ -76,16 +76,25 @@ async function buscarLiga(liga, faixa) {
   }
 }
 
+/** Uma chamada por dia (a ESPN não aceita intervalo de datas no futebol). Erro em um dia derruba só aquela liga. */
+async function buscarLiga(liga, dias) {
+  const jogos = [];
+  for (const dia of dias) jogos.push(...(await buscarDia(liga, dia)));
+  return jogos;
+}
+
 async function main() {
   const [, , saida = 'placares.json', anterior] = process.argv;
   const agora = new Date();
-  const faixa = `${ymd(new Date(agora.getTime() - DIAS_ATRAS * 864e5))}-${ymd(new Date(agora.getTime() + DIAS_FRENTE * 864e5))}`;
+  const dias = [];
+  for (let i = -DIAS_ATRAS; i <= DIAS_FRENTE; i++) dias.push(ymd(new Date(agora.getTime() + i * 864e5)));
+  const faixa = dias.join(',');
 
   const jogos = [];
   const erros = {};
   for (const liga of LIGAS) {
     try {
-      jogos.push(...(await buscarLiga(liga, faixa)));
+      jogos.push(...(await buscarLiga(liga, dias)));
     } catch (e) {
       erros[liga] = e.message;
     }
