@@ -33,6 +33,7 @@ function onOpen() {
     .addSeparator()
     .addItem('Ligar placares automáticos (ESPN)', 'instalarRelay')
     .addItem('Testar revezamento de placares', 'testarRelay')
+    .addItem('Configurar acesso ao GitHub', 'configurarGithub')
     .addSeparator()
     .addItem('Conferir IDs das ligas', 'conferirIds')
     .addItem('Procurar ID de liga', 'procurarLiga')
@@ -45,7 +46,11 @@ function onOpen() {
 // ---------------------------------------------------------------- utilidades
 
 function aba_(nome) { return SpreadsheetApp.getActive().getSheetByName(nome); }
-function tz_() { return String(aba_(ABA.cfg).getRange('G4').getValue() || 'America/Sao_Paulo'); }
+let TZ_CACHE_ = null;
+function tz_() {
+  if (!TZ_CACHE_) TZ_CACHE_ = String(aba_(ABA.cfg).getRange('G4').getValue() || 'America/Sao_Paulo');
+  return TZ_CACHE_;
+}
 function fmtData_(d, padrao) { return Utilities.formatDate(d, tz_(), padrao); }
 function chaveJogo_(data, jogo) { return fmtData_(data, 'dd/MM/yy') + ' ' + jogo; }
 function hoje_() { return fmtData_(new Date(), 'yyyy-MM-dd'); }
@@ -201,14 +206,17 @@ const PAIS_EN = { 'Brasil': 'Brazil', 'Uruguai': 'Uruguay', 'Colômbia': 'Colomb
   'França': 'France', 'Portugal': 'Portugal', 'Holanda': 'Netherlands', 'Arábia Saudita': 'Saudi-Arabia', 'Mundo': 'World' };
 
 /** Todas as linhas de liga da aba Preferências (uma liga pode ter várias, cada uma com "Vale a partir de"). */
+let LIGAS_CACHE_ = null;
 function linhasLigas_() {
+  if (LIGAS_CACHE_) return LIGAS_CACHE_;
   const sh = aba_(ABA.pref);
   const n = sh.getLastRow();
   if (n < 4) return [];
-  return sh.getRange(4, 1, n - 3, 9).getValues().map(function (r, i) {
+  LIGAS_CACHE_ = sh.getRange(4, 1, n - 3, 9).getValues().map(function (r, i) {
     return { linha: i + 4, usar: r[0] === true, nome: r[1], pais: r[2], id: String(r[3] || ''), camp: r[4],
       prio: Number(r[5]) || 3, max: (r[6] === '' ? 99 : Number(r[6])), desde: (r[7] instanceof Date ? r[7] : null) };
   }).filter(function (l) { return l.nome; });
+  return LIGAS_CACHE_;
 }
 
 /** Mapa id -> linha que vale na data (a de "Vale a partir de" mais recente que não passou da data). */
@@ -1150,7 +1158,7 @@ const LIGAS_ESPN_ = {
 
 const RELAY_URL = 'https://raw.githubusercontent.com/Rudigu/BOL-O-DO-HEXA/dados-placares/placares.json';
 const CACHE_RELAY_ = {};
-const CACHE_FX_ = {}, CACHE_ERRO_ = {};
+let CACHE_FX_ = {}, CACHE_ERRO_ = {};
 
 /** Lê o placares.json publicado pelo robô (guardado durante a execução). */
 function relayJogos_() {
@@ -1220,7 +1228,47 @@ function jaNosJogosPorNome_(fx, iso, lista, alias) {
 // ---------------------------------------------------------------- agenda
 
 /** A cada 30 min confere os placares pendentes (um gatilho só, sem o limite dos pulsos). */
-function rotinaRelay() { atualizarPlacares(); }
+function rotinaRelay() {
+  pedirAtualizacaoGithub_();
+  atualizarPlacares();
+}
+
+/**
+ * O agendamento do GitHub (cron) pode atrasar ou nem rodar. Se o arquivo de placares está velho
+ * e existe um token salvo (Bolão > Configurar acesso ao GitHub), pede ao GitHub para rodar o robô agora.
+ */
+function pedirAtualizacaoGithub_() {
+  const token = PropertiesService.getScriptProperties().getProperty('GITHUB_TOKEN');
+  if (!token) return;
+  try {
+    const j = relayJogos_();
+    const idadeMin = (Date.now() - new Date(j.atualizado).getTime()) / 60000;
+    if (idadeMin < 25) return;           // publicado há pouco (ou outra planilha já pediu)
+  } catch (e) { /* arquivo indisponível: pede mesmo assim */ }
+  try {
+    const r = UrlFetchApp.fetch('https://api.github.com/repos/Rudigu/BOL-O-DO-HEXA/actions/workflows/placares.yml/dispatches', {
+      method: 'post', contentType: 'application/json', muteHttpExceptions: true,
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+      payload: JSON.stringify({ ref: 'main' })
+    });
+    if (r.getResponseCode() !== 204) { console.warn('GitHub recusou o pedido (' + r.getResponseCode() + '): ' + r.getContentText().slice(0, 200)); return; }
+    Utilities.sleep(75000);              // o robô leva ~1 min; depois lemos o arquivo novo
+    CACHE_RELAY_.v = null; CACHE_FX_ = {}; CACHE_ERRO_ = {};
+  } catch (e) { console.warn('Não consegui pedir a atualização ao GitHub: ' + e.message); }
+}
+
+/** Menu Bolão > Configurar acesso ao GitHub: guarda o token que permite pedir a execução do robô. */
+function configurarGithub() {
+  const ui = SpreadsheetApp.getUi();
+  const t = ui.prompt('Acesso ao GitHub',
+    'Cole o token (fine-grained, só neste repositório, permissão "Actions: Read and write"). Deixe vazio para remover:', ui.ButtonSet.OK_CANCEL);
+  if (t.getSelectedButton() !== ui.Button.OK) return;
+  const v = t.getResponseText().trim();
+  const p = PropertiesService.getScriptProperties();
+  if (!v) { p.deleteProperty('GITHUB_TOKEN'); ui.alert('Token removido.'); return; }
+  p.setProperty('GITHUB_TOKEN', v);
+  ui.alert('Token salvo. Ele será usado pelo gatilho de 30 minutos quando o arquivo de placares estiver velho.');
+}
 
 /** Menu Bolão > Ligar placares automáticos (ESPN). Rode uma vez. */
 function instalarRelay() {
