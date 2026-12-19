@@ -1,0 +1,1360 @@
+{
+ "atualizado": "2026-12-19T14:20:00.479Z",
+ "fonte": "espn",
+ "ligasComErro": [
+  "bra.camp.pernambucano",
+  "uru.copa"
+ ],
+ "jogos": [
+  {
+   "id": "401900849",
+   "liga": "ksa.1",
+   "data": "2026-12-18T13:00Z",
+   "mandante": "Al Khaleej",
+   "visitante": "Al Diriyah",
+   "golsM": 1,
+   "golsV": 5,
+   "status": "FT"
+  },
+  {
+   "id": "401900846",
+   "liga": "ksa.1",
+   "data": "2026-12-18T14:45Z",
+   "mandante": "Al Taawoun",
+   "visitante": "Al Faisaly",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401888219",
+   "liga": "tur.1",
+   "data": "2026-12-18T17:00Z",
+   "mandante": "Kasimpasa",
+   "visitante": "Fenerbahce",
+   "golsM": 0,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401888363",
+   "liga": "tur.1",
+   "data": "2026-12-18T17:00Z",
+   "mandante": "Amed SFK",
+   "visitante": "Goztepe",
+   "golsM": 3,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401937562",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T17:00Z",
+   "mandante": "Nimes",
+   "visitante": "AS Cannes",
+   "golsM": 1,
+   "golsV": 1,
+   "status": "PEN"
+  },
+  {
+   "id": "401937565",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T17:00Z",
+   "mandante": "Nice",
+   "visitante": "Toulouse",
+   "golsM": 3,
+   "golsV": 1,
+   "status": "FT"
+  },
+  {
+   "id": "401937597",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T17:00Z",
+   "mandante": "Stade de Reims",
+   "visitante": "Rouen",
+   "golsM": 2,
+   "golsV": 2,
+   "status": "PEN"
+  },
+  {
+   "id": "401875016",
+   "liga": "ita.1",
+   "data": "2026-12-18T17:30Z",
+   "mandante": "Frosinone",
+   "visitante": "Lazio",
+   "golsM": 2,
+   "golsV": 6,
+   "status": "FT"
+  },
+  {
+   "id": "401885012",
+   "liga": "ger.2",
+   "data": "2026-12-18T17:30Z",
+   "mandante": "Energie Cottbus",
+   "visitante": "Holstein Kiel",
+   "golsM": 1,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401885015",
+   "liga": "ger.2",
+   "data": "2026-12-18T17:30Z",
+   "mandante": "1. FC Nürnberg",
+   "visitante": "VfL Osnabruck",
+   "golsM": 2,
+   "golsV": 2,
+   "status": "FT"
+  },
+  {
+   "id": "401875503",
+   "liga": "ned.1",
+   "data": "2026-12-18T19:00Z",
+   "mandante": "Telstar",
+   "visitante": "Willem II",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401884700",
+   "liga": "ger.1",
+   "data": "2026-12-18T19:30Z",
+   "mandante": "Bayern Munich",
+   "visitante": "Werder Bremen",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401899484",
+   "liga": "ita.2",
+   "data": "2026-12-18T19:30Z",
+   "mandante": "Hellas Verona",
+   "visitante": "Cremonese",
+   "golsM": 2,
+   "golsV": 2,
+   "status": "FT"
+  },
+  {
+   "id": "401874996",
+   "liga": "ita.1",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Lecce",
+   "visitante": "Internazionale",
+   "golsM": 1,
+   "golsV": 5,
+   "status": "FT"
+  },
+  {
+   "id": "401937569",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Bayonne",
+   "visitante": "Angers",
+   "golsM": 3,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401937571",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Clermont Foot",
+   "visitante": "Red Star FC 93",
+   "golsM": 6,
+   "golsV": 1,
+   "status": "FT"
+  },
+  {
+   "id": "401937579",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Stade Bordelais",
+   "visitante": "Lorient",
+   "golsM": 1,
+   "golsV": 5,
+   "status": "FT"
+  },
+  {
+   "id": "401937581",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Oberlauterbach",
+   "visitante": "Strasbourg",
+   "golsM": 0,
+   "golsV": 8,
+   "status": "FT"
+  },
+  {
+   "id": "401937593",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T19:45Z",
+   "mandante": "Versailles 78",
+   "visitante": "Nantes",
+   "golsM": 3,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401880078",
+   "liga": "eng.2",
+   "data": "2026-12-18T20:00Z",
+   "mandante": "West Bromwich Albion",
+   "visitante": "Sheffield United",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401937563",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-18T20:00Z",
+   "mandante": "Pontarlier",
+   "visitante": "Saint-Étienne",
+   "golsM": 1,
+   "golsV": 2,
+   "status": "FT"
+  },
+  {
+   "id": "401888217",
+   "liga": "tur.1",
+   "data": "2026-12-19T10:30Z",
+   "mandante": "Konyaspor",
+   "visitante": "Eyupspor",
+   "golsM": 1,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401885013",
+   "liga": "ger.2",
+   "data": "2026-12-19T12:00Z",
+   "mandante": "Karlsruher SC",
+   "visitante": "Dynamo Dresden",
+   "golsM": 3,
+   "golsV": 4,
+   "status": "FT"
+  },
+  {
+   "id": "401885019",
+   "liga": "ger.2",
+   "data": "2026-12-19T12:00Z",
+   "mandante": "St. Pauli",
+   "visitante": "Hertha Berlin",
+   "golsM": 1,
+   "golsV": 4,
+   "status": "FT"
+  },
+  {
+   "id": "401885020",
+   "liga": "ger.2",
+   "data": "2026-12-19T12:00Z",
+   "mandante": "VfL Wolfsburg",
+   "visitante": "Arminia Bielefeld",
+   "golsM": 1,
+   "golsV": 1,
+   "status": "FT"
+  },
+  {
+   "id": "401937598",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T12:00Z",
+   "mandante": "Les Ulis",
+   "visitante": "St-Ouen L'Aumone",
+   "golsM": 1,
+   "golsV": 0,
+   "status": "FT"
+  },
+  {
+   "id": "401879203",
+   "liga": "eng.1",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Brentford",
+   "visitante": "Newcastle United",
+   "golsM": 1,
+   "golsV": 4,
+   "status": "2H"
+  },
+  {
+   "id": "401880079",
+   "liga": "eng.2",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Watford",
+   "visitante": "Bolton Wanderers",
+   "golsM": 3,
+   "golsV": 2,
+   "status": "2H"
+  },
+  {
+   "id": "401880080",
+   "liga": "eng.2",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Swansea City",
+   "visitante": "Preston North End",
+   "golsM": 1,
+   "golsV": 1,
+   "status": "2H"
+  },
+  {
+   "id": "401880083",
+   "liga": "eng.2",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Millwall",
+   "visitante": "Charlton Athletic",
+   "golsM": 1,
+   "golsV": 1,
+   "status": "2H"
+  },
+  {
+   "id": "401880087",
+   "liga": "eng.2",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Bristol City",
+   "visitante": "Cardiff City",
+   "golsM": 1,
+   "golsV": 4,
+   "status": "2H"
+  },
+  {
+   "id": "401880088",
+   "liga": "eng.2",
+   "data": "2026-12-19T12:30Z",
+   "mandante": "Birmingham City",
+   "visitante": "West Ham United",
+   "golsM": 0,
+   "golsV": 2,
+   "status": "2H"
+  },
+  {
+   "id": "401882758",
+   "liga": "esp.1",
+   "data": "2026-12-19T13:00Z",
+   "mandante": "Sevilla",
+   "visitante": "Racing Santander",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "2H"
+  },
+  {
+   "id": "401883082",
+   "liga": "esp.2",
+   "data": "2026-12-19T13:00Z",
+   "mandante": "CD Sabadell",
+   "visitante": "Las Palmas",
+   "golsM": 0,
+   "golsV": 1,
+   "status": "LIVE"
+  },
+  {
+   "id": "401888218",
+   "liga": "tur.1",
+   "data": "2026-12-19T13:00Z",
+   "mandante": "Istanbul Basaksehir",
+   "visitante": "Erzurum BB",
+   "golsM": 1,
+   "golsV": 1,
+   "status": "2H"
+  },
+  {
+   "id": "401874973",
+   "liga": "ita.1",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Sassuolo",
+   "visitante": "Parma",
+   "golsM": 0,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401899481",
+   "liga": "ita.2",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Padova",
+   "visitante": "Cesena",
+   "golsM": 2,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401899482",
+   "liga": "ita.2",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Vicenza",
+   "visitante": "Sudtirol",
+   "golsM": 0,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401899483",
+   "liga": "ita.2",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Juve Stabia",
+   "visitante": "Mantova",
+   "golsM": 1,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401899487",
+   "liga": "ita.2",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Carrarese",
+   "visitante": "US Avellino",
+   "golsM": 1,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401899488",
+   "liga": "ita.2",
+   "data": "2026-12-19T14:00Z",
+   "mandante": "Benevento",
+   "visitante": "Pisa",
+   "golsM": 0,
+   "golsV": 0,
+   "status": "1H"
+  },
+  {
+   "id": "401884692",
+   "liga": "ger.1",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "SV Elversberg",
+   "visitante": "Hamburg SV",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884695",
+   "liga": "ger.1",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "Mainz",
+   "visitante": "FC Cologne",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884696",
+   "liga": "ger.1",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "FC Augsburg",
+   "visitante": "SC Paderborn 07",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884698",
+   "liga": "ger.1",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "Bayer Leverkusen",
+   "visitante": "Eintracht Frankfurt",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937561",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "Montpellier",
+   "visitante": "La Tamponnaise",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937567",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "Saint-Pryvé Saint Hilaire",
+   "visitante": "Orléans",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937575",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "FC Limonest",
+   "visitante": "Annecy",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937594",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "ES Thaon",
+   "visitante": "US Quevilly",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937595",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T14:30Z",
+   "mandante": "FC Chambly",
+   "visitante": "Epinal",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401878740",
+   "liga": "eng.1",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "AFC Bournemouth",
+   "visitante": "Coventry City",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401879199",
+   "liga": "eng.1",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Manchester City",
+   "visitante": "Hull City",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401879201",
+   "liga": "eng.1",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Leeds United",
+   "visitante": "Fulham",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880077",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Wrexham",
+   "visitante": "Queens Park Rangers",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880081",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Southampton",
+   "visitante": "Blackburn Rovers",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880082",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Norwich City",
+   "visitante": "Wolverhampton Wanderers",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880084",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Middlesbrough",
+   "visitante": "Portsmouth",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880085",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Derby County",
+   "visitante": "Lincoln City",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401880086",
+   "liga": "eng.2",
+   "data": "2026-12-19T15:00Z",
+   "mandante": "Burnley",
+   "visitante": "Stoke City",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882757",
+   "liga": "esp.1",
+   "data": "2026-12-19T15:15Z",
+   "mandante": "Valencia",
+   "visitante": "Espanyol",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883083",
+   "liga": "esp.2",
+   "data": "2026-12-19T15:15Z",
+   "mandante": "Ceuta",
+   "visitante": "Eibar",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875511",
+   "liga": "ned.1",
+   "data": "2026-12-19T15:30Z",
+   "mandante": "Excelsior",
+   "visitante": "AZ Alkmaar",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401888216",
+   "liga": "tur.1",
+   "data": "2026-12-19T16:00Z",
+   "mandante": "Galatasaray",
+   "visitante": "Alanyaspor",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401899485",
+   "liga": "ita.2",
+   "data": "2026-12-19T16:15Z",
+   "mandante": "Empoli",
+   "visitante": "Sampdoria",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875044",
+   "liga": "ita.1",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "AC Milan",
+   "visitante": "Como",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937560",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "St Paul en Jarez",
+   "visitante": "Troyes",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937564",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "Union Cosnoise",
+   "visitante": "AJ Auxerre",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937572",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "Chateaubriant",
+   "visitante": "Brest",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937576",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "Lannion",
+   "visitante": "Le Mans",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937582",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T17:00Z",
+   "mandante": "Racing Club de France",
+   "visitante": "Le Havre AC",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401879200",
+   "liga": "eng.1",
+   "data": "2026-12-19T17:30Z",
+   "mandante": "Liverpool",
+   "visitante": "Tottenham Hotspur",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882285",
+   "liga": "esp.2",
+   "data": "2026-12-19T17:30Z",
+   "mandante": "Real Sociedad II",
+   "visitante": "Córdoba",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882760",
+   "liga": "esp.1",
+   "data": "2026-12-19T17:30Z",
+   "mandante": "Osasuna",
+   "visitante": "Villarreal",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883084",
+   "liga": "esp.2",
+   "data": "2026-12-19T17:30Z",
+   "mandante": "Burgos",
+   "visitante": "Girona",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884699",
+   "liga": "ger.1",
+   "data": "2026-12-19T17:30Z",
+   "mandante": "RB Leipzig",
+   "visitante": "Borussia Dortmund",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875508",
+   "liga": "ned.1",
+   "data": "2026-12-19T17:45Z",
+   "mandante": "Fortuna Sittard",
+   "visitante": "Sparta Rotterdam",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885366",
+   "liga": "por.1",
+   "data": "2026-12-19T18:00Z",
+   "mandante": "Alverca",
+   "visitante": "Gil Vicente",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401899489",
+   "liga": "ita.2",
+   "data": "2026-12-19T18:30Z",
+   "mandante": "Ascoli",
+   "visitante": "Modena",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885014",
+   "liga": "ger.2",
+   "data": "2026-12-19T19:30Z",
+   "mandante": "VfL Bochum",
+   "visitante": "1. FC Magdeburg",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401874813",
+   "liga": "ita.1",
+   "data": "2026-12-19T19:45Z",
+   "mandante": "AS Roma",
+   "visitante": "Juventus",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875510",
+   "liga": "ned.1",
+   "data": "2026-12-19T20:00Z",
+   "mandante": "FC Utrecht",
+   "visitante": "Heerenveen",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882762",
+   "liga": "esp.1",
+   "data": "2026-12-19T20:00Z",
+   "mandante": "Barcelona",
+   "visitante": "Real Sociedad",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883086",
+   "liga": "esp.2",
+   "data": "2026-12-19T20:00Z",
+   "mandante": "Almería",
+   "visitante": "Real Valladolid",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937577",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-19T20:00Z",
+   "mandante": "Saint-Pierre Milizac",
+   "visitante": "Paris Saint-Germain",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885364",
+   "liga": "por.1",
+   "data": "2026-12-19T20:30Z",
+   "mandante": "Arouca",
+   "visitante": "Casa Pia",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401940751",
+   "liga": "col.copa",
+   "data": "2026-12-19T23:00Z",
+   "mandante": "Once Caldas",
+   "visitante": "América de Cali",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401888362",
+   "liga": "tur.1",
+   "data": "2026-12-20T10:30Z",
+   "mandante": "Genclerbirligi",
+   "visitante": "Çorum FK",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875506",
+   "liga": "ned.1",
+   "data": "2026-12-20T11:15Z",
+   "mandante": "NEC Nijmegen",
+   "visitante": "ADO Den Haag",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401874836",
+   "liga": "ita.1",
+   "data": "2026-12-20T11:30Z",
+   "mandante": "Fiorentina",
+   "visitante": "Bologna",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885016",
+   "liga": "ger.2",
+   "data": "2026-12-20T12:30Z",
+   "mandante": "SV Darmstadt 98",
+   "visitante": "SpVgg Greuther Fürth",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885017",
+   "liga": "ger.2",
+   "data": "2026-12-20T12:30Z",
+   "mandante": "Hannover 96",
+   "visitante": "Kaiserslautern",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885018",
+   "liga": "ger.2",
+   "data": "2026-12-20T12:30Z",
+   "mandante": "1. FC Heidenheim 1846",
+   "visitante": "TSV Eintracht Braunschweig",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882287",
+   "liga": "esp.2",
+   "data": "2026-12-20T13:00Z",
+   "mandante": "Albacete",
+   "visitante": "Mallorca",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882759",
+   "liga": "esp.1",
+   "data": "2026-12-20T13:00Z",
+   "mandante": "Rayo Vallecano",
+   "visitante": "Málaga",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401888214",
+   "liga": "tur.1",
+   "data": "2026-12-20T13:00Z",
+   "mandante": "Samsunspor",
+   "visitante": "Gaziantep FK",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875504",
+   "liga": "ned.1",
+   "data": "2026-12-20T13:30Z",
+   "mandante": "SC Cambuur",
+   "visitante": "FC Groningen",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875509",
+   "liga": "ned.1",
+   "data": "2026-12-20T13:30Z",
+   "mandante": "Feyenoord Rotterdam",
+   "visitante": "FC Twente",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937566",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T13:45Z",
+   "mandante": "Castanet",
+   "visitante": "Marseille",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937568",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T13:45Z",
+   "mandante": "Sablé FC",
+   "visitante": "Stade Rennais",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937584",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T13:45Z",
+   "mandante": "Lyon",
+   "visitante": "AS Nancy Lorraine",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937596",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T13:45Z",
+   "mandante": "Valenciennes",
+   "visitante": "Lille",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937599",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T13:45Z",
+   "mandante": "Paris FC",
+   "visitante": "Sochaux",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401874785",
+   "liga": "ita.1",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Torino",
+   "visitante": "Cagliari",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875118",
+   "liga": "ita.1",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Venezia",
+   "visitante": "Monza",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401878738",
+   "liga": "eng.1",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Sunderland",
+   "visitante": "Crystal Palace",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401878739",
+   "liga": "eng.1",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Brighton & Hove Albion",
+   "visitante": "Ipswich Town",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401879198",
+   "liga": "eng.1",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Nottingham Forest",
+   "visitante": "Everton",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401899486",
+   "liga": "ita.2",
+   "data": "2026-12-20T14:00Z",
+   "mandante": "Catanzaro",
+   "visitante": "Arezzo",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884697",
+   "liga": "ger.1",
+   "data": "2026-12-20T14:30Z",
+   "mandante": "SC Freiburg",
+   "visitante": "VfB Stuttgart",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882764",
+   "liga": "esp.1",
+   "data": "2026-12-20T15:15Z",
+   "mandante": "Celta Vigo",
+   "visitante": "Atlético Madrid",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883080",
+   "liga": "esp.2",
+   "data": "2026-12-20T15:15Z",
+   "mandante": "Tenerife",
+   "visitante": "Real Oviedo",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885361",
+   "liga": "por.1",
+   "data": "2026-12-20T15:30Z",
+   "mandante": "C.D. Nacional",
+   "visitante": "Moreirense",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875507",
+   "liga": "ned.1",
+   "data": "2026-12-20T15:45Z",
+   "mandante": "Go Ahead Eagles",
+   "visitante": "Ajax Amsterdam",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401888215",
+   "liga": "tur.1",
+   "data": "2026-12-20T16:00Z",
+   "mandante": "Besiktas",
+   "visitante": "Caykur Rizespor",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401899480",
+   "liga": "ita.2",
+   "data": "2026-12-20T16:15Z",
+   "mandante": "Palermo",
+   "visitante": "Virtus Entella",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401879204",
+   "liga": "eng.1",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "Arsenal",
+   "visitante": "Manchester United",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884694",
+   "liga": "ger.1",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "1. FC Union Berlin",
+   "visitante": "TSG Hoffenheim",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937570",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "Bressuire",
+   "visitante": "Anglet Genets",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937573",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "Riviera",
+   "visitante": "AS Monaco",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937574",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "US Marseille Endoume",
+   "visitante": "Bourg-Peronnas",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937578",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "FC Fleury 91",
+   "visitante": "Concarneau",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937583",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T16:30Z",
+   "mandante": "Pays de Saint-Omer",
+   "visitante": "Racing Besancon",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875045",
+   "liga": "ita.1",
+   "data": "2026-12-20T17:00Z",
+   "mandante": "Genoa",
+   "visitante": "Udinese",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882761",
+   "liga": "esp.1",
+   "data": "2026-12-20T17:30Z",
+   "mandante": "Getafe",
+   "visitante": "Levante",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882766",
+   "liga": "esp.1",
+   "data": "2026-12-20T17:30Z",
+   "mandante": "Alavés",
+   "visitante": "Elche",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883081",
+   "liga": "esp.2",
+   "data": "2026-12-20T17:30Z",
+   "mandante": "Sporting Gijón",
+   "visitante": "Leganés",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401883085",
+   "liga": "esp.2",
+   "data": "2026-12-20T17:30Z",
+   "mandante": "FC Andorra",
+   "visitante": "Cádiz",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885365",
+   "liga": "por.1",
+   "data": "2026-12-20T18:00Z",
+   "mandante": "Estrela",
+   "visitante": "Maritimo",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401884693",
+   "liga": "ger.1",
+   "data": "2026-12-20T18:30Z",
+   "mandante": "Schalke 04",
+   "visitante": "Borussia Mönchengladbach",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401875505",
+   "liga": "ned.1",
+   "data": "2026-12-20T19:00Z",
+   "mandante": "PSV Eindhoven",
+   "visitante": "PEC Zwolle",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401874777",
+   "liga": "ita.1",
+   "data": "2026-12-20T19:45Z",
+   "mandante": "Atalanta",
+   "visitante": "Napoli",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882286",
+   "liga": "esp.2",
+   "data": "2026-12-20T20:00Z",
+   "mandante": "Castellón",
+   "visitante": "Granada",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401882763",
+   "liga": "esp.1",
+   "data": "2026-12-20T20:00Z",
+   "mandante": "Deportivo",
+   "visitante": "Real Madrid",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401937580",
+   "liga": "fra.coupe_de_france",
+   "data": "2026-12-20T20:00Z",
+   "mandante": "Lens",
+   "visitante": "Reipertswiller",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  },
+  {
+   "id": "401885359",
+   "liga": "por.1",
+   "data": "2026-12-20T20:30Z",
+   "mandante": "Santa Clara",
+   "visitante": "Vitória de Guimaraes",
+   "golsM": null,
+   "golsV": null,
+   "status": "NS"
+  }
+ ]
+}
